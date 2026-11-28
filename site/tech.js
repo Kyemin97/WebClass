@@ -75,9 +75,6 @@ const PROCESSES = {
 
 /* ---------- 머리글, 스크롤하면 나타나기 ---------- */
 const header = $('#header');
-const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -173,16 +170,13 @@ function placeNav() {
   if (wideMq.matches) {
     // 컴퓨터: 가로 막대가 머리글 뒤로 들어가면 왼쪽 목록으로. 마지막 공법이 끝나면 숨긴다.
     prodNav.classList.remove('is-hidden');
-    const headerBottom = header.getBoundingClientRect().bottom;
+    const headerBottom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
     const passed = prodNav.getBoundingClientRect().bottom < headerBottom;
     const ended = sections[sections.length - 1].getBoundingClientRect().bottom < 480;
     prodNav.classList.toggle('is-rail', passed && !ended);
   } else {
-    // 좁은 화면: 붙어 있을 때 내리면 숨기고, 올리면 보인다.
+    // 좁은 화면: 한 줄 칩. 머리글이 숨으면 맨 위로 올라간다(style).
     prodNav.classList.remove('is-rail');
-    const stuck = prodNav.getBoundingClientRect().top <= parseFloat(getComputedStyle(prodNav).top) + 1;
-    if (!stuck || y < lastY - 4) prodNav.classList.remove('is-hidden');
-    else if (y > lastY + 4) prodNav.classList.add('is-hidden');
   }
   lastY = y;
 }

@@ -112,15 +112,17 @@
   /* 왼쪽 목록 자리: 공법 구간의 글은 처음부터 이만큼 오른쪽에서 시작한다 (바뀔 때 글이 움직이지 않게) */
   .prod > .wrap { padding-left: 216px; }
   .prod-nav.is-rail { visibility: hidden; }
-  .prod-nav.is-rail .prod-nav-row { position: fixed; top: 112px; left: max(20px, calc((100% - 1200px) / 2)); z-index: 25; flex-direction: column; gap: 2px; width: 172px; margin: 0; padding: 8px; overflow: visible; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 14px 40px -18px rgba(11, 12, 30, 0.35); visibility: visible; animation: rail-in 0.45s var(--ease) both; }
+  .prod-nav.is-rail .prod-nav-row { position: fixed; top: calc(var(--header-h) + 20px); left: max(20px, calc((100% - 1200px) / 2)); z-index: 25; flex-direction: column; gap: 2px; width: 172px; margin: 0; padding: 8px; overflow: visible; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 14px 40px -18px rgba(11, 12, 30, 0.35); visibility: visible; animation: rail-in 0.45s var(--ease) both; }
   .prod-nav.is-rail a { min-height: 52px; padding: 4px 12px; font-size: 17px; }
   .prod-nav.is-rail a span { font-size: 14px; }
+  .prod-nav.is-rail .prod-nav-row { transition: top 0.4s var(--ease); }
+  .hdr-hidden .prod-nav.is-rail .prod-nav-row { top: 20px; }
   @keyframes rail-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
 }
 
 @media (max-width: 1100px) {
-  .prod-nav { position: sticky; top: 88px; padding-block: 6px; transition: transform 0.35s var(--ease), opacity 0.25s; }
-  .prod-nav.is-hidden { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+  .prod-nav { position: sticky; top: var(--header-h); padding-block: 6px; transition: top 0.4s var(--ease); }
+  .hdr-hidden .prod-nav { top: 0; }
   .prod-nav a { flex-direction: row; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 16px; }
   .prod-nav a span { display: none; }
 }
@@ -132,7 +134,6 @@
 }
 
 @media (max-width: 760px) {
-  .prod-nav { top: 128px; }
   .prod-nav a { padding: 0 14px; }
   .prod, .steps-block { scroll-margin-top: 190px; }
   .causes li { display: block; }

@@ -17,11 +17,12 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="https://pentech.kr/images/common/favicon_site.ico">
   <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="main.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="header.js?v=7" defer></script>
+  <script src="main.js?v=7" defer></script>
 </head>
 <body>
-  <header class="site-header" id="header">
+  <header class="site-header on-hero" id="header">
     <div class="header-bar">
       <a class="logo" href="#top"><img src="https://pentech.kr/images/common/logo_color.webp" alt="㈜펜테크" width="154" height="40"></a>
       <nav class="menu" aria-label="주요 메뉴">
@@ -471,7 +472,7 @@
         <p class="ch-no">신념</p>
         <h2 id="story-title" class="ch-title"><span>경험에</span><span><em>데이터</em>를 더하다</span></h2>
         <p class="ch-lead">AI로 건물을 읽고, 기술로 내일을 지키다.</p>
-        <p class="ch-text">펜테크는 현장에서 쌓아 온 경험 위에 AI·드론 진단 기술과 보수 기술을 더해, 건물 관리의 새로운 기준을 만들어 가고 있습니다.</p>
+        <p class="ch-text">건물의 상처를 발견하고, 치유하며, 오래도록 지켜냅니다. 펜테크는 현장에서 쌓아 온 경험 위에 AI·드론 진단 기술과 보수 기술을 더해, 건물 관리의 새로운 기준을 만들어 가고 있습니다.</p>
         <p class="ch-sign">㈜펜테크 대표이사 김진수</p>
       </section>
 
@@ -484,6 +485,7 @@
           <li><b>2020</b><span>옥상남 유튜브 채널 시작</span></li>
           <li><b>2024</b><span>ESG 경영 선포, 사단법인 「사랑의 파란우산」 설립</span></li>
           <li><b>2025</b><span>에어레카(AI 외벽 진단) 출시</span></li>
+          <li><b>2026</b><span>에어레카 핵심 특허 등록, 2026 대한민국 AI 산업 대상 수상</span></li>
         </ol>
       </section>
 
@@ -500,21 +502,22 @@
       <section class="chapter" id="ch-4">
         <p class="ch-no">하는 일</p>
         <ul class="works">
-          <li><span>지붕</span><b>루프가드</b></li>
-          <li><span>외벽</span><b>월터가드</b></li>
-          <li><span>주차장 바닥</span><b>펜터가드</b></li>
-          <li><span>도로·보행로</span><b>로드가드</b></li>
-          <li><span>빠르게 굳는 방수</span><b>폴리우레아</b></li>
-          <li><span>외벽 진단</span><b>에어레카</b></li>
+          <li><a href="tech.html#roofguard"><span>지붕</span><b>루프가드</b><span class="go" aria-hidden="true">공법 보기 →</span></a></li>
+          <li><a href="tech.html#wallguard"><span>외벽</span><b>월터가드</b><span class="go" aria-hidden="true">공법 보기 →</span></a></li>
+          <li><a href="tech.html#penterguard"><span>주차장 바닥</span><b>펜터가드</b><span class="go" aria-hidden="true">공법 보기 →</span></a></li>
+          <li><a href="tech.html#roadguard"><span>도로·보행로</span><b>로드가드</b><span class="go" aria-hidden="true">공법 보기 →</span></a></li>
+          <li><a href="tech.html#polyurea"><span>빠르게 굳는 방수</span><b>폴리우레아</b><span class="go" aria-hidden="true">공법 보기 →</span></a></li>
+          <li><a href="tech.html#aireka"><span>외벽 진단</span><b>에어레카</b><span class="go" aria-hidden="true">공법 보기 →</span></a></li>
         </ul>
       </section>
 
       <section class="chapter" id="ch-5">
         <p class="ch-no">함께하는 일</p>
+        <p class="ch-text">환경 · 사회적 책임 · 투명한 경영(ESG)을 실천하며, 기술로 이웃과 함께합니다.</p>
         <div class="together">
-          <div><b>사랑의 파란우산</b><p>사단법인을 통해 도움이 필요한 이웃의 주거환경을 방수·도장 기술로 고칩니다.</p></div>
+          <a class="together-link" href="https://umbrella.or.kr/" target="_blank" rel="noopener"><b>사랑의 파란우산 <span class="go" aria-hidden="true">↗</span></b><p>사단법인을 통해 도움이 필요한 이웃의 주거환경을 방수·도장 기술로 고칩니다.</p><span class="watch">재단 사이트 보기<span class="sr-only"> (새 창)</span></span></a>
           <a class="together-link" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener"><b>옥상남TV <span class="go" aria-hidden="true">↗</span></b><p>유튜브로 방수 공법과 현장을 숨김없이 공개합니다.</p><span class="watch">채널 보러 가기<span class="sr-only"> (새 창)</span></span></a>
-          <div><b>전국 협약사</b><p>전국의 협약사와 함께 펜테크 공법을 시공합니다.</p></div>
+          <a class="together-link" href="company.html#partners"><b>전국 협약사 <span class="go" aria-hidden="true">→</span></b><p>전국의 협약사와 함께 펜테크 공법을 시공합니다.</p><span class="watch">협약사 지도 보기</span></a>
         </div>
         <div class="story-end">
           <button type="button" class="btn btn-accent" data-consult="" data-story-close>펜테크와 상담하기 <span class="arrow" aria-hidden="true">→</span></button>

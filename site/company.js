@@ -158,9 +158,6 @@ const PARTNERS = {
 
 /* ---------- 머리글, 스크롤하면 나타나기 ---------- */
 const header = $('#header');
-const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
 
 /* ---------- 메뉴: 협약사 구간에서는 「협약사」, 나머지는 「회사」 ---------- */
 const menu = $('.menu');
@@ -447,5 +444,5 @@ renderNews(false);
 // 「company.html#partners」처럼 들어오면, 위쪽 내용(연혁·증서·보도)을 다 그린 뒤 그 자리로 다시 맞춘다.
 if (window.location.hash) {
   const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-  if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'auto' }));
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
 }

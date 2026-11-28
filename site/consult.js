@@ -152,9 +152,6 @@ const RESULTS = {
 
 /* ---------- 머리글 그림자 ---------- */
 const header = $('#header');
-const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
 
 /* ---------- 증상으로 공법 찾기 ---------- */
 let chosen = null;

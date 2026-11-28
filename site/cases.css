@@ -3,12 +3,9 @@
 .t-lead { margin-top: 24px; max-width: 34em; font-size: 20px; color: var(--muted); animation: rise 0.8s var(--ease) 0.35s both; }
 
 /* 부위 고르기: 내리면 머리글 아래에 붙는다 */
-.cs-filter-bar { position: sticky; top: 88px; z-index: 20; padding-block: 10px; background: var(--paper); border-block: 1px solid var(--line); transition: top 0.4s var(--ease); }
-/* 사진·영상을 보며 내릴 때는 위쪽 메뉴를 숨기고 부위 막대를 맨 위로 올린다. 조금이라도 올리면 메뉴가 돌아온다 */
-.page-cases .site-header { transition: transform 0.4s var(--ease), opacity 0.3s; }
-.page-cases.sub-nav .site-header { opacity: 0; transform: translateY(-140%); }
-.page-cases.sub-nav .header-bar { pointer-events: none; }
-.page-cases.sub-nav .cs-filter-bar { top: 0; }
+.cs-filter-bar { position: sticky; top: var(--header-h); z-index: 20; padding-block: 10px; background: var(--paper); border-block: 1px solid var(--line); transition: top 0.4s var(--ease); }
+/* 내려서 머리글이 숨으면 부위 막대가 맨 위로 올라간다 */
+.hdr-hidden .cs-filter-bar { top: 0; }
 .cs-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
 .cs-filter { grid-template-columns: repeat(4, 1fr); width: min(460px, 100%); }
 .cs-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -160,8 +157,7 @@
 }
 
 @media (max-width: 760px) {
-  .cs-filter-bar { top: 120px; }
-  .page-cases.sub-nav .cs-filter-bar { top: 0; }
+
   .cs-filter { width: 100%; }
   .view-switch { width: 100%; }
   .view-btn { flex: 1; padding: 0 12px; }

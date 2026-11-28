@@ -103,9 +103,6 @@ const PROCESSES = {
 
 /* ---------- 머리글 그림자 ---------- */
 const header = $('#header');
-const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
 
 /* ---------- 스크롤하면 나타나기 ---------- */
 const revealObserver = new IntersectionObserver((entries) => {

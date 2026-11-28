@@ -164,10 +164,35 @@ function updateNav() {
     if (on) link.parentElement.scrollTo({ left: link.offsetLeft - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 }
+/* ---------- 바로가기 자리 바꾸기 ---------- */
+const prodNav = $('.prod-nav');
+const wideMq = window.matchMedia('(min-width: 1101px)');
+let lastY = window.scrollY;
+function placeNav() {
+  const y = window.scrollY;
+  if (wideMq.matches) {
+    // 컴퓨터: 가로 막대가 머리글 뒤로 들어가면 왼쪽 목록으로. 마지막 공법이 끝나면 숨긴다.
+    prodNav.classList.remove('is-hidden');
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const passed = prodNav.getBoundingClientRect().bottom < headerBottom;
+    const ended = sections[sections.length - 1].getBoundingClientRect().bottom < 480;
+    prodNav.classList.toggle('is-rail', passed && !ended);
+  } else {
+    // 좁은 화면: 붙어 있을 때 내리면 숨기고, 올리면 보인다.
+    prodNav.classList.remove('is-rail');
+    const stuck = prodNav.getBoundingClientRect().top <= parseFloat(getComputedStyle(prodNav).top) + 1;
+    if (!stuck || y < lastY - 4) prodNav.classList.remove('is-hidden');
+    else if (y > lastY + 4) prodNav.classList.add('is-hidden');
+  }
+  lastY = y;
+}
+
 let ticking = false;
 window.addEventListener('scroll', () => {
   if (ticking) return;
   ticking = true;
-  requestAnimationFrame(() => { updateNav(); ticking = false; });
+  requestAnimationFrame(() => { updateNav(); placeNav(); ticking = false; });
 }, { passive: true });
+wideMq.addEventListener('change', placeNav);
 updateNav();
+placeNav();

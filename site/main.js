@@ -531,14 +531,14 @@ const chapterObserver = new IntersectionObserver((entries) => {
 chapters.forEach((chapter) => chapterObserver.observe(chapter));
 
 // 읽고 있는 장을 목차에 표시한다. 휴대폰처럼 장이 화면보다 길어도 맞게,
-// 스크롤 위치로 「화면 위쪽 30%를 지난 마지막 장」을 고른다.
+// 스크롤 위치로 「머리가 화면 60% 높이를 지난 마지막 장」을 고른다 (늦게 바뀌지 않게).
 const storyLinks = $$('#story-nav a');
 let currentChapter = '';
 function markChapter() {
   const index = $('.story-index');
   // 휴대폰에서는 목차가 위에 붙어 있으니 그 아래부터 잰다.
   const top = index.offsetWidth >= story.clientWidth - 1 ? index.getBoundingClientRect().bottom : 0;
-  const line = top + (story.clientHeight - top) * 0.3;
+  const line = top + (story.clientHeight - top) * 0.6;
   let active = chapters[0];
   chapters.forEach((chapter) => {
     if (chapter.getBoundingClientRect().top <= line) active = chapter;

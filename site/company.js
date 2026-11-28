@@ -85,6 +85,27 @@ const HISTORY = [
 
 const CERT_ROOT = 'https://pentech.kr/upload/certification/';
 // [분류, 이름, 파일]
+// 언론 보도 (pentech.kr 「소식 · 언론보도」, 새 글이 위) [번호, 날짜, 신문, 제목, 사진]
+const NEWS = [
+  ['407', '2026.10.28', '아파트관리신문', '공사 견적 비교부터 에너지 분석까지…공동주택관리산업전서 눈길', '1793590598_tEWqVp_0.jpeg'],
+  ['405', '2026.10.28', '아파트관리신문', '펜테크, 드론·AI 활용한 아파트 외벽 진단 기술 선보여', '1793590381_QDn6xV_0.jpeg'],
+  ['404', '2026.10.27', '머니투데이', '펜테크, 킨텍스·코엑스 동시 참가… AI 외벽진단·방수 기술로 시장 공략', '1793590279_QgH8R3_0.jpeg'],
+  ['406', '2026.10.06', '아파트관리신문', '펜테크, 2026 대한민국 산업대상 수상', '1793590461_j9hHcP_0.jpg'],
+  ['414', '2026.09.15', '머니투데이', '\'2026 대한민국 AI 산업 대상\' 수상', '1793591940_GEdCQI_0.jpg'],
+  ['408', '2026.08.24', '아파트관리신문', '펜테크·한국주택관리협회, 관리 선진화·산업화 MOU 체결', '1793590728_9GMOgr_0.png'],
+  ['409', '2026.08.21', '국토일보', '한국주택관리협회·㈜펜테크, 공동주택·집합건물 관리산업 선진화 ‘맞손’', '1793590867_uGP8Vc_0.jpg'],
+  ['410', '2026.08.18', '한국아파트신문', '펜테크, 코엑스 코리아빌드위크 전시회 참가', '1793590945_VzVD7L_0.jpg'],
+  ['411', '2026.08.11', '머니투데이', '펜테크, 코리아빌드위크 참가…데이터 기반 건물 유지관리 플랫폼 및 AI 서비스로 도약', '1793591211_aH456I_0.jpg'],
+  ['412', '2026.07.23', '머니투데이', '펜테크, AI 기반 외벽 진단 플랫폼 \'에어레카\' 핵심 특허 등록', '1793591464_CVy1sT_0.png'],
+  ['413', '2026.07.16', '아파트관리신문', '공동주택도 드론이 대세... 펜테크 에어레카 핵심 특허 등록', '1793591698_E068Bc_0.jpg'],
+  ['28', '2026.01.25', '디스커버리뉴스', '인천 5개 기업, 취약계층 집수리 자원봉사에 후원금 전달', '1769333495_IWV4U1_0.webp'],
+  ['27', '2026.01.25', '아유경제', '인천시, ‘자원봉사자 재능 나눔 집 가꾸기’ 성과보고 및 간담회 개최', '1769333482_NpTD6u_0.webp'],
+  ['26', '2026.01.25', '한국아파트신문', '펜테크 “융복합형 차열방수페인트 특허 취득”', '1769333446_bvBEZM_0.webp'],
+  ['25', '2026.01.25', '', 'AI로 아파트 외벽 누수·균열 즉시 진단… 펜테크, ‘AIREKA’ 공식 출시', '1769333421_RYmY8B_0.webp']
+];
+const NEWS_LINK = 'https://pentech.kr/kor/news/detail.html?id=';
+const NEWS_IMG = 'https://pentech.kr/upload/board/';
+
 const CERTS = [
   ['patent', '건축물 외관 검사 시스템 (에어레카)', '1793588970_bwjw1j_0.png'],
   ['patent', '콘크리트 바닥용 친환경 폴리우레탄계 도료 조성물', '1772094707_DLgAPn_0.webp'],
@@ -140,6 +161,32 @@ const header = $('#header');
 const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
+
+/* ---------- 메뉴: 협약사 구간에서는 「협약사」, 나머지는 「회사」 ---------- */
+const menu = $('.menu');
+const menuLinks = { company: menu.querySelector('a[href="company.html"]'), partners: menu.querySelector('a[href="company.html#partners"]') };
+const pill = el('span', 'menu-pill no-anim');
+pill.setAttribute('aria-hidden', 'true');
+menu.prepend(pill);
+menu.classList.add('has-pill');
+let menuActive = menuLinks.company;
+function movePill() {
+  pill.style.width = `${menuActive.offsetWidth}px`;
+  pill.style.transform = `translateX(${menuActive.offsetLeft}px)`;
+}
+function setMenu(link) {
+  menuActive = link;
+  Object.values(menuLinks).forEach((a) => a.classList.toggle('on', a === link));
+  movePill();
+}
+setMenu(menuLinks.company);
+requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove('no-anim')));
+// 협약사 구간이 화면 가운데 띠를 지나는 동안만 「협약사」
+new IntersectionObserver(([entry]) => {
+  setMenu(entry.isIntersecting ? menuLinks.partners : menuLinks.company);
+}, { rootMargin: '-45% 0px -45% 0px' }).observe($('#partners'));
+window.addEventListener('resize', movePill);
+document.fonts?.ready.then(movePill);
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -338,3 +385,67 @@ watch(map);
 showPanel(null);
 
 $$('.reveal').forEach(watch);
+
+/* ---------- 언론 보도: 6건씩 ---------- */
+const NEWS_PAGE = 6;
+let newsPage = 0;
+const newsGrid = $('#news-grid');
+const newsPager = $('#news-pager');
+function renderNews(scroll) {
+  newsGrid.replaceChildren();
+  NEWS.slice(newsPage * NEWS_PAGE, (newsPage + 1) * NEWS_PAGE).forEach(([id, date, paper, title, img], i) => {
+    const li = el('li', reduceMotion ? '' : 'enter');
+    li.style.setProperty('--i', i);
+    const a = el('a', 'news-card');
+    a.href = NEWS_LINK + id;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const thumb = el('span', 'news-thumb');
+    const pic = el('img');
+    pic.src = NEWS_IMG + img;
+    pic.alt = '';
+    pic.loading = 'lazy';
+    pic.width = 480;
+    pic.height = 300;
+    thumb.append(pic);
+    const meta = el('span', 'news-meta', paper ? `${paper} · ${date}` : date);
+    a.append(thumb, meta, el('b', 'news-card-title', title), el('span', 'sr-only', ' (새 창)'));
+    li.append(a);
+    newsGrid.append(li);
+  });
+  const pages = Math.ceil(NEWS.length / NEWS_PAGE);
+  newsPager.replaceChildren();
+  const go = (n) => {
+    newsPage = n;
+    renderNews(true);
+  };
+  const arrow = (label, text, n, off) => {
+    const b = el('button', 'pg-btn', text);
+    b.type = 'button';
+    b.setAttribute('aria-label', label);
+    b.disabled = off;
+    b.addEventListener('click', () => go(n));
+    return b;
+  };
+  newsPager.append(arrow('이전 쪽', '←', newsPage - 1, newsPage === 0));
+  for (let n = 0; n < pages; n += 1) {
+    const b = el('button', 'pg-btn', String(n + 1));
+    b.type = 'button';
+    b.setAttribute('aria-label', `${n + 1}쪽`);
+    if (n === newsPage) b.setAttribute('aria-current', 'page');
+    b.addEventListener('click', () => go(n));
+    newsPager.append(b);
+  }
+  newsPager.append(arrow('다음 쪽', '→', newsPage + 1, newsPage === pages - 1));
+  if (scroll) {
+    const top = $('#news').getBoundingClientRect().top;
+    if (top < 0) $('#news').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+}
+renderNews(false);
+
+// 「company.html#partners」처럼 들어오면, 위쪽 내용(연혁·증서·보도)을 다 그린 뒤 그 자리로 다시 맞춘다.
+if (window.location.hash) {
+  const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'auto' }));
+}

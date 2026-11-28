@@ -126,6 +126,22 @@ const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
+// 부위 막대가 붙은 뒤 내리면 머리글을 숨기고 막대를 맨 위로, 올리면 되돌린다.
+const filterBar = $('.cs-filter-bar');
+let lastScroll = window.scrollY;
+let subFrame = 0;
+function updateSubNav() {
+  const y = window.scrollY;
+  const stuck = filterBar.getBoundingClientRect().top <= parseFloat(getComputedStyle(filterBar).top) + 1;
+  if (!stuck || y < lastScroll - 4) document.body.classList.remove('sub-nav');
+  else if (y > lastScroll + 4) document.body.classList.add('sub-nav');
+  lastScroll = y;
+}
+window.addEventListener('scroll', () => {
+  cancelAnimationFrame(subFrame);
+  subFrame = requestAnimationFrame(updateSubNav);
+}, { passive: true });
+
 /* ---------- 현장 사진: 고리 · 목록 · 격자 ---------- */
 let filter = 'all';
 let shownPhotos = [];   // 고른 부위의 사진 (격자 순서)

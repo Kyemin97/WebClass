@@ -138,3 +138,16 @@
   .faq-list summary { align-items: flex-start; flex-direction: column; gap: 6px; padding-right: 44px; }
   .faq-list details p { padding-right: 8px; }
 }
+
+/* 공법 자료 내려받기 */
+.doc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+.doc { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 124px; padding: 24px 60px 24px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink); text-decoration: none; transition: border-color 0.25s, transform 0.35s var(--ease); }
+.doc:hover, .doc:focus-visible { border-color: var(--ink); transform: translateY(-3px); }
+.doc-kind { font-size: 14px; font-weight: 700; color: var(--accent); }
+.doc b { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
+.doc-desc { font-size: 16px; color: var(--muted); }
+.doc-go { position: absolute; right: 24px; top: 50%; font-size: 22px; transform: translateY(-50%); transition: transform 0.3s var(--ease); }
+.doc:hover .doc-go { transform: translate(3px, calc(-50% - 3px)); }
+@media (max-width: 760px) {
+  .doc-list { grid-template-columns: minmax(0, 1fr); }
+}

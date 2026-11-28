@@ -131,3 +131,25 @@
   .cv-body { grid-template-columns: 44px minmax(0, 1fr) 44px; }
   .cv-nav { width: 44px; height: 44px; }
 }
+
+/* 언론 보도: 사진 카드 6건씩 */
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; margin: 8px 0 0; padding: 0; list-style: none; }
+.news-grid li.enter { animation: rise 0.55s var(--ease) both; animation-delay: calc(var(--i, 0) * 0.06s); }
+.news-card { display: flex; flex-direction: column; gap: 8px; color: var(--ink); text-decoration: none; }
+.news-thumb { display: block; overflow: hidden; border-radius: 16px; aspect-ratio: 16 / 10; background: #e9e9ee; }
+.news-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.news-card:hover .news-thumb img, .news-card:focus-visible .news-thumb img { transform: scale(1.05); }
+.news-meta { margin-top: 6px; font-size: 15px; font-weight: 650; color: var(--muted); }
+.news-card-title { display: -webkit-box; overflow: hidden; font-size: 19px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.news-card:hover .news-card-title { text-decoration: underline; text-underline-offset: 4px; }
+.news-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 36px; }
+.news-pager .pg-btn { min-width: 48px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+.news-pager .pg-btn:hover:not(:disabled) { border-color: var(--ink); }
+.news-pager .pg-btn[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.news-pager .pg-btn:disabled { opacity: 0.35; cursor: default; }
+@media (max-width: 1000px) {
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .news-grid { grid-template-columns: minmax(0, 1fr); }
+}

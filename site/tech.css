@@ -119,3 +119,15 @@
   .causes li::before, .causes b { margin-right: 8px; }
   .steps-list button { grid-template-columns: 80px minmax(0, 1fr); font-size: 16px; }
 }
+
+/* 휴대폰: 비교표를 항목별 카드로 세운다 (옆으로 밀지 않아도 루프가드 칸이 보이게) */
+@media (max-width: 760px) {
+  .compare { min-width: 0; font-size: 17px; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .compare tbody, .compare tr, .compare th, .compare td { display: block; }
+  .compare tr { margin-bottom: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; }
+  .compare tbody th { width: auto; padding: 0 0 8px; border: 0; font-size: 18px; }
+  .compare td { padding: 0; border: 0; color: var(--muted); }
+  .compare td::before { content: attr(data-label) " · "; font-weight: 700; }
+  .compare td:last-child { margin-top: 8px; padding: 8px 12px; border-radius: 10px; }
+}

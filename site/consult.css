@@ -73,6 +73,7 @@
 .apply { padding-block: clamp(72px, 9vw, 130px); }
 .apply-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .apply-side { position: sticky; top: calc(var(--header-space) + 24px); }
+.apply-info a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 48px; }
 .apply-lead { margin-top: 20px; font-size: 19px; color: var(--muted); }
 .apply-info { display: grid; gap: 14px; margin: 28px 0 0; }
 .apply-info div { padding-top: 14px; border-top: 1px solid var(--line); }

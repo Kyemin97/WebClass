@@ -7,7 +7,7 @@
 .prod-nav-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .prod-nav-row::-webkit-scrollbar { display: none; }
 .prod-nav a { flex: none; display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 4px 16px; border-radius: 12px; font-size: 18px; font-weight: 750; text-decoration: none; transition: background-color 0.3s, color 0.3s; }
-.prod-nav a span { font-size: 13px; font-weight: 650; color: var(--muted); }
+.prod-nav a span { font-size: 15px; font-weight: 650; color: var(--muted); }
 .prod-nav a:hover { background: rgba(11, 12, 30, 0.06); }
 .prod-nav a[aria-current="true"] { background: var(--ink); color: var(--white); }
 .prod-nav a[aria-current="true"] span { color: var(--accent); }

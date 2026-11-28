@@ -204,7 +204,6 @@ function prefill(key, fromFinder) {
   fields.category.classList.remove('filled');
   void fields.category.offsetWidth;
   fields.category.classList.add('filled');
-  $('#from-finder').hidden = !fromFinder;
   setError('category', '');
   updateKind();
   $('#apply').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -244,7 +243,6 @@ fields.message.addEventListener('input', updateCount);
     const { name } = event.target;
     if (name && $(`#${name}-error`)) setError(name, '');
     if (name === 'category' || name === 'kind') updateKind();
-    if (name === 'category') $('#from-finder').hidden = true;
   });
 });
 
@@ -276,7 +274,6 @@ form.addEventListener('submit', (event) => {
   form.reset();
   updateCount();
   updateKind();
-  $('#from-finder').hidden = true;
   form.hidden = true;
   $('#consult-done').hidden = false;
   $('#done-title').focus();

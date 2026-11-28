@@ -208,6 +208,8 @@ function showFeature([id, tag, title]) {
 function renderVideos(part) {
   const list = VIDEOS[part];
   $('#tv-part').textContent = PART_NAMES[part];
+  $('#tv-cases-part').textContent = PART_NAMES[part];
+  $('#tv-cases').href = `cases.html?part=${part}`;
   showFeature(list[0]);
   const ol = $('#tv-list');
   ol.replaceChildren();

@@ -16,9 +16,10 @@
       <a class="logo" href="#top"><img src="https://pentech.kr/images/common/logo_color.webp" alt="㈜펜테크" width="154" height="40"></a>
       <nav class="menu" aria-label="주요 메뉴">
         <a href="tech.html">공법</a>
+        <a href="cases.html">시공 사례</a>
         <a href="company.html">회사</a>
         <a href="company.html#partners">협약사</a>
-        <a href="consult.html">상담</a>
+        <a href="consult.html">상담·FAQ</a>
       </nav>
       <button type="button" class="btn btn-line header-story" data-story>펜테크 이야기</button>
       <button type="button" class="btn btn-accent header-cta" data-consult="">상담 신청</button>
@@ -83,7 +84,6 @@
       <div class="hero-frame">
         <div class="hero-stage" data-inview>
           <img class="hero-img" src="https://pentech.kr/images/main/s01_03_pc.webp" alt="하늘에서 본 아파트 단지. 지붕, 외벽, 주차장 바닥이 보인다" width="1782" height="901">
-          <p class="stage-hint"><span class="dot" aria-hidden="true"></span>사진에서 문제가 있는 곳을 누르세요</p>
           <button type="button" class="spot spot-roof" data-part="roof" data-jump aria-pressed="true"><span class="spot-ring" aria-hidden="true"></span>지붕</button>
           <button type="button" class="spot spot-wall" data-part="wall" data-jump aria-pressed="false"><span class="spot-ring" aria-hidden="true"></span>외벽</button>
           <button type="button" class="spot spot-floor" data-part="floor" data-jump aria-pressed="false"><span class="spot-ring" aria-hidden="true"></span>바닥</button>
@@ -104,7 +104,7 @@
       <div class="wrap">
         <div class="head-row reveal">
           <div>
-            <p class="index">01 — 문제와 해결</p>
+            <p class="index">문제와 해결</p>
             <h2 id="solutions-title" class="title">어떤 문제인가요?</h2>
             <a class="more" href="tech.html">공법 6가지 모두 보기 <span aria-hidden="true">→</span></a>
           </div>
@@ -245,7 +245,10 @@
         <div class="tv reveal">
           <div class="tv-head">
             <p class="index">옥상남TV · <span id="tv-part">지붕</span></p>
-            <a class="tv-channel" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener">옥상남TV 채널 바로가기<span class="sr-only"> (새 창)</span> <span aria-hidden="true">↗</span></a>
+            <div class="tv-links">
+              <a class="tv-channel tv-cases" id="tv-cases" href="cases.html?part=roof"><span id="tv-cases-part">지붕</span> 시공 사례 모두 보기 <span aria-hidden="true">→</span></a>
+              <a class="tv-channel" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener">옥상남TV 채널 바로가기<span class="sr-only"> (새 창)</span> <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
           <div class="tv-body">
             <a class="tv-feature" id="tv-feature" href="https://www.youtube.com/watch?v=A-2iZnkZ9Fo" target="_blank" rel="noopener">
@@ -263,7 +266,7 @@
     <section id="aireka" class="section aireka" aria-labelledby="aireka-title">
       <div class="wrap">
         <div class="reveal">
-          <p class="index">02 — 외벽 진단 · 에어레카</p>
+          <p class="index">외벽 진단 · 에어레카</p>
           <h2 id="aireka-title" class="title">외벽은 드론이<br>먼저 봅니다</h2>
           <p class="slogan">민원은 줄이고, 책임은 분명하게</p>
           <p class="lead-dark">공사 전·보수 후·준공 후를 같은 기준으로 찍어 남깁니다. 이 기록이 입주민 설명과 하자 협의의 근거가 됩니다.</p>
@@ -307,7 +310,7 @@
     <section id="trust" class="section" aria-labelledby="trust-title">
       <div class="wrap trust-head">
         <div class="reveal">
-          <p class="index">03 — ㈜펜테크</p>
+          <p class="index">㈜펜테크</p>
           <h2 id="trust-title" class="title">특허와 인증,<br>시험성적으로 증명합니다</h2>
           <p class="trust-lead">2007년부터 쌓은 시공 경험을 증서와 시험 결과로 공개합니다.</p>
         </div>
@@ -405,7 +408,7 @@
     <section id="partner" class="section partner" aria-labelledby="partner-title">
       <div class="wrap partner-grid reveal">
         <div>
-          <p class="index">04 — 협약사 모집</p>
+          <p class="index">협약사 모집</p>
           <h2 id="partner-title" class="title">펜테크 공법을<br>함께 시공할 협약사를<br>찾습니다</h2>
           <button type="button" class="btn btn-accent" data-consult="partner">협약 문의 <span class="arrow" aria-hidden="true">→</span></button>
         </div>
@@ -422,7 +425,7 @@
         <h2 id="closing-title" class="sr-only">상담 신청</h2>
         <p class="closing-q reveal">우리 건물에 맞는 공법, 물어보세요</p>
         <button type="button" class="closing-cta" data-consult="">상담 신청 <span class="arrow" aria-hidden="true">→</span></button>
-        <p class="closing-tel">전화 상담 <a href="tel:1599-7041">1599-7041</a> · <a href="consult.html#finder">증상으로 공법 찾기</a> · <a href="consult.html#faq">자주 묻는 질문</a></p>
+        <p class="closing-links"><a class="closing-link" href="tel:1599-7041">전화 상담 <b>1599-7041</b></a><a class="closing-link" href="consult.html#finder">증상으로 공법 찾기</a><a class="closing-link" href="consult.html#faq">자주 묻는 질문</a></p>
       </div>
     </section>
   </main>
@@ -454,7 +457,7 @@
 
     <div class="story-body">
       <section class="chapter" id="ch-1">
-        <p class="ch-no">01 — 신념</p>
+        <p class="ch-no">신념</p>
         <h2 id="story-title" class="ch-title"><span>경험에</span><span><em>데이터</em>를 더하다</span></h2>
         <p class="ch-lead">AI로 건물을 읽고, 기술로 내일을 지키다.</p>
         <p class="ch-text">펜테크는 현장에서 쌓아 온 경험 위에 AI·드론 진단 기술과 보수 기술을 더해, 건물 관리의 새로운 기준을 만들어 가고 있습니다.</p>
@@ -462,7 +465,7 @@
       </section>
 
       <section class="chapter" id="ch-2">
-        <p class="ch-no">02 — 걸어온 길</p>
+        <p class="ch-no">걸어온 길</p>
         <ol class="years">
           <li><b>2007</b><span>㈜펜테크 설립</span></li>
           <li><b>2012</b><span>첫 특허, 노출식 차열방수 복합공법</span></li>
@@ -474,7 +477,7 @@
       </section>
 
       <section class="chapter" id="ch-3">
-        <p class="ch-no">03 — 네 가지 약속</p>
+        <p class="ch-no">네 가지 약속</p>
         <ol class="promises">
           <li><span class="p-no">1</span><b>방수 기준</b>방수의 기준을 한 단계 더 높이겠습니다.</li>
           <li><span class="p-no">2</span><b>AI·드론</b>AI·드론 기술로 더 정밀하게 관리하겠습니다.</li>
@@ -484,7 +487,7 @@
       </section>
 
       <section class="chapter" id="ch-4">
-        <p class="ch-no">04 — 하는 일</p>
+        <p class="ch-no">하는 일</p>
         <ul class="works">
           <li><span>지붕</span><b>루프가드</b></li>
           <li><span>외벽</span><b>월터가드</b></li>
@@ -496,7 +499,7 @@
       </section>
 
       <section class="chapter" id="ch-5">
-        <p class="ch-no">05 — 함께하는 일</p>
+        <p class="ch-no">함께하는 일</p>
         <div class="together">
           <div><b>사랑의 파란우산</b><p>사단법인을 통해 도움이 필요한 이웃의 주거환경을 방수·도장 기술로 고칩니다.</p></div>
           <a class="together-link" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener"><b>옥상남TV <span class="go" aria-hidden="true">↗</span></b><p>유튜브로 방수 공법과 현장을 숨김없이 공개합니다.</p><span class="watch">채널 보러 가기<span class="sr-only"> (새 창)</span></span></a>
@@ -520,7 +523,6 @@
       <div class="field" id="fixed-field">
         <p class="label">상담 항목</p>
         <p class="fixed" id="fixed-name"></p>
-        <p class="hint">선택한 항목으로 고정됩니다. 다른 항목은 닫고 골라 주세요.</p>
       </div>
 
       <div class="field" id="select-field">

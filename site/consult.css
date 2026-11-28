@@ -26,7 +26,7 @@
 .way-tel b { font-size: 32px; font-variant-numeric: tabular-nums; }
 
 /* ---------- 증상으로 찾기 ---------- */
-.finder { padding-block: clamp(72px, 9vw, 130px); background: var(--ink); color: var(--white); }
+.finder { overflow-x: clip; padding-block: clamp(72px, 9vw, 130px); background: var(--ink); color: var(--white); } /* 단계가 옆에서 들어올 때 화면 밖으로 삐져나가지 않게 */
 .finder .index { color: #a4a7bf; }
 .finder-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
 .finder-head .title { color: var(--white); }

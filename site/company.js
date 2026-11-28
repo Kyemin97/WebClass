@@ -243,6 +243,7 @@ function openViewer(order) {
   viewIndex = order;
   showCert();
   viewer.showModal();
+  viewer.focus({ preventScroll: true });
 }
 const step = (delta) => {
   viewIndex = (viewIndex + delta + shownCerts.length) % shownCerts.length;

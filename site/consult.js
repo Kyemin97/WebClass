@@ -171,8 +171,9 @@ function goStep(step) {
     dot.classList.toggle('done', n < step);
   });
   const panel = $(`.f-step[data-step="${step}"]`);
-  const first = panel.querySelector('button, a');
-  if (first) first.focus({ preventScroll: true });
+  // 바뀐 단계로 초점을 옮기되, 첫 버튼에 테두리가 남지 않게 단계 칸 자체에 둔다.
+  panel.tabIndex = -1;
+  panel.focus({ preventScroll: true });
 }
 
 function makeOption(title, desc, index) {
@@ -245,7 +246,8 @@ function prefill(key, fromFinder) {
   setError('category', '');
   updateKind();
   $('#apply').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-  fields.name.focus({ preventScroll: true });
+  // 휴대폰에서는 자판이 바로 뜨지 않게, 마우스가 있는 화면에서만 이름 칸에 커서를 둔다.
+  if (window.matchMedia('(hover: hover)').matches) fields.name.focus({ preventScroll: true });
 }
 
 $('#r-apply').addEventListener('click', (event) => {

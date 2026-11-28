@@ -504,6 +504,7 @@ function openPhoto(index, list) {
   showPhoto();
   hidePreview();
   viewer.showModal();
+  viewer.focus({ preventScroll: true });
 }
 const step = (delta) => {
   viewIndex = (viewIndex + delta + viewList.length) % viewList.length;

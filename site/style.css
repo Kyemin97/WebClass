@@ -42,6 +42,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.035em; }
 p { margin: 0 0 12px; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+dialog:focus, dialog:focus-visible, [tabindex="-1"]:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
@@ -368,10 +369,13 @@ a { color: inherit; }
 .marquee::before { left: 0; background: linear-gradient(90deg, var(--paper), rgba(250, 250, 247, 0)); }
 .marquee::after { right: 0; background: linear-gradient(270deg, var(--paper), rgba(250, 250, 247, 0)); }
 .marquee-track { display: flex; gap: 20px; width: max-content; margin: 0; padding: 0; list-style: none; animation: marquee 55s linear infinite; will-change: transform; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@media (hover: hover) {
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee li:hover img { transform: translateY(-10px) rotate(-1.5deg); }
+}
+.marquee li:active img { transform: translateY(-10px) rotate(-1.5deg); }
 .marquee li { width: 200px; flex: none; }
 .marquee img { width: 200px; height: 282px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); background: var(--white); transition: transform 0.5s var(--ease); }
-.marquee li:hover img { transform: translateY(-10px) rotate(-1.5deg); }
 .marquee span { display: block; margin-top: 10px; font-size: 15px; font-weight: 650; line-height: 1.4; }
 
 .road { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; margin: 56px 0 72px; padding: 28px 0 0; list-style: none; }
@@ -670,6 +674,7 @@ dialog::backdrop { background: rgba(11, 12, 30, 0.6); backdrop-filter: blur(6px)
   .story-index ol { order: 3; display: flex; width: 100%; overflow-x: auto; }
   .story-index a { white-space: nowrap; font-size: 16px; }
   .story-index a::before { display: none; }
+  .story-index a[aria-current="true"] { background: var(--accent); color: var(--ink); }
   .chapter { min-height: auto; padding: 72px 20px; }
   .promises, .works, .together { grid-template-columns: minmax(0, 1fr); }
   .years li { grid-template-columns: minmax(0, 1fr); gap: 4px; }

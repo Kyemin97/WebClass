@@ -450,7 +450,7 @@
   </footer>
 
   <!-- 펜테크 이야기: 버튼을 누르면 화면이 어두운 바탕으로 뒤집히며 열린다 -->
-  <dialog id="story" class="story" aria-labelledby="story-title">
+  <dialog id="story" tabindex="-1" class="story" aria-labelledby="story-title">
     <div class="story-blocks" id="story-blocks" aria-hidden="true"></div>
 
     <aside class="story-index">
@@ -523,7 +523,7 @@
     </div>
   </dialog>
 
-  <dialog id="consult" aria-labelledby="consult-title">
+  <dialog id="consult" tabindex="-1" aria-labelledby="consult-title">
     <div class="dialog-head">
       <h2 id="consult-title">상담 신청</h2>
       <button type="button" class="btn btn-line" data-close>닫기</button>

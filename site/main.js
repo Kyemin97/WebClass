@@ -423,6 +423,7 @@ function openConsult(key) {
   form.hidden = false;
   $('#consult-done').hidden = true;
   dialog.showModal();
+  dialog.focus({ preventScroll: true });
   dialog.scrollTop = 0;
 }
 
@@ -520,17 +521,47 @@ for (let i = 0; i < 26; i += 1) {
   blockBox.append(block);
 }
 
-// 읽고 있는 장을 왼쪽 목차에 표시하고, 들어온 장은 차례로 나타나게 한다.
+// 들어온 장은 차례로 나타나게 한다.
+const chapters = $$('.chapter');
 const chapterObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add('in');
-    $$('#story-nav a').forEach((link) => {
-      link.setAttribute('aria-current', String(link.getAttribute('href') === `#${entry.target.id}`));
-    });
+    if (entry.isIntersecting) entry.target.classList.add('in');
   });
-}, { root: story, threshold: 0.3 });
-$$('.chapter').forEach((chapter) => chapterObserver.observe(chapter));
+}, { root: story, threshold: 0.12 });
+chapters.forEach((chapter) => chapterObserver.observe(chapter));
+
+// 읽고 있는 장을 목차에 표시한다. 휴대폰처럼 장이 화면보다 길어도 맞게,
+// 스크롤 위치로 「화면 위쪽 30%를 지난 마지막 장」을 고른다.
+const storyLinks = $$('#story-nav a');
+let currentChapter = '';
+function markChapter() {
+  const index = $('.story-index');
+  // 휴대폰에서는 목차가 위에 붙어 있으니 그 아래부터 잰다.
+  const top = index.offsetWidth >= story.clientWidth - 1 ? index.getBoundingClientRect().bottom : 0;
+  const line = top + (story.clientHeight - top) * 0.3;
+  let active = chapters[0];
+  chapters.forEach((chapter) => {
+    if (chapter.getBoundingClientRect().top <= line) active = chapter;
+  });
+  if (story.scrollTop + story.clientHeight >= story.scrollHeight - 4) active = chapters[chapters.length - 1];
+  if (active.id === currentChapter) return;
+  currentChapter = active.id;
+  storyLinks.forEach((link) => {
+    const on = link.getAttribute('href') === `#${currentChapter}`;
+    link.setAttribute('aria-current', String(on));
+    // 휴대폰의 가로 목차는 지금 장이 보이게 옆으로 민다.
+    const list = link.closest('ol');
+    if (on && list.scrollWidth > list.clientWidth) {
+      const left = list.scrollLeft + link.getBoundingClientRect().left - list.getBoundingClientRect().left - 16;
+      list.scrollTo({ left, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  });
+}
+let markFrame = 0;
+story.addEventListener('scroll', () => {
+  cancelAnimationFrame(markFrame);
+  markFrame = requestAnimationFrame(markChapter);
+}, { passive: true });
 
 $$('#story-nav a').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -546,7 +577,11 @@ function openStory(opener) {
   story.style.setProperty('--y', `${rect.top + rect.height / 2}px`);
   story.classList.remove('closing');
   story.showModal();
+  // 첫 링크에 초점 테두리가 남지 않게 창 자체에 초점을 둔다.
+  story.focus({ preventScroll: true });
   story.scrollTop = 0;
+  currentChapter = '';
+  markChapter();
 }
 
 function closeStory() {

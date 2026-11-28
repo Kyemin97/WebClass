@@ -678,3 +678,11 @@ dialog::backdrop { background: rgba(11, 12, 30, 0.6); backdrop-filter: blur(6px)
 .together-link .watch { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .together-link:hover .go { transform: translate(4px, -4px); }
 .together-link:hover b { color: var(--accent); }
+
+/* 공법 쪽으로 가는 「자세히 보기」 */
+.more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -4px 0 8px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+.more span { display: inline-block; transition: transform 0.3s var(--ease); }
+.more:hover span { transform: translateX(5px); }
+.head-row .more { margin: 12px 0 0; }
+.tile-dark .more, .more-light { color: var(--white); }
+.step .more-light { align-self: flex-start; margin-top: 12px; }

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>회사 소개 | ㈜펜테크</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="consult.css">
+  <link rel="stylesheet" href="company.css">
+  <script src="company.js" defer></script>
+</head>
+<body class="page-company">
+  <header class="site-header" id="header">
+    <div class="header-bar">
+      <a class="logo" href="index.html"><img src="https://pentech.kr/images/common/logo_color.webp" alt="㈜펜테크 홈으로" width="154" height="40"></a>
+      <nav class="menu" aria-label="주요 메뉴">
+        <a href="index.html#solutions">공법</a>
+        <a href="index.html#aireka">외벽 진단</a>
+        <a href="company.html" aria-current="page">회사</a>
+        <a href="company.html#partners">협약사</a>
+        <a href="consult.html">상담</a>
+      </nav>
+      <a class="btn btn-accent header-cta" href="consult.html#apply">상담 신청</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 쪽 머리 -->
+    <section class="c-head wrap" aria-labelledby="co-title">
+      <p class="index reveal-line"><span>회사 소개</span></p>
+      <h1 id="co-title" class="c-title">
+        <span class="reveal-line"><span>기술로 건물을 지키는</span></span>
+        <span class="reveal-line"><span><em>2007년</em>부터의 기업</span></span>
+      </h1>
+      <nav class="co-jump" aria-label="이 쪽 안 바로가기">
+        <a href="#greeting">인사말</a>
+        <a href="#promise">네 가지 약속</a>
+        <a href="#history">걸어온 길</a>
+        <a href="#certs">특허·인증</a>
+        <a href="#partners">전국 협약사</a>
+        <a href="#together">함께하는 일</a>
+      </nav>
+    </section>
+
+    <!-- 01 인사말 -->
+    <section id="greeting" class="co-sec greeting" aria-labelledby="greeting-title">
+      <div class="wrap greeting-grid">
+        <figure class="ceo reveal">
+          <img src="https://pentech.kr/images/about/ceo/s02_00.webp" alt="펜테크 대표이사 인사말 사진" width="877" height="531" loading="lazy">
+        </figure>
+        <div class="reveal">
+          <p class="index">01 — 인사말</p>
+          <h2 id="greeting-title" class="quote">AI로 건물을 읽고,<br>기술로 내일을 지키다.</h2>
+          <p class="g-text">펜테크는 ‘기술로 건물을 지키는 기업’이라는 분명한 목표 아래, 더 안전하고 지속 가능한 도시를 만드는 길을 선택했습니다.</p>
+          <p class="g-text">현장에서 쌓아 온 경험과 진정성을 바탕으로 AI·드론 진단 기술과 보수 기술을 더해, 건물 관리의 새로운 기준을 만들어 가고 있습니다. 앞으로도 정직한 기술과 공정한 파트너십으로 건물의 내일을 지키겠습니다.</p>
+          <p class="g-sign">㈜펜테크 대표이사 <b>김진수</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 네 가지 약속 -->
+    <section id="promise" class="co-sec promise" aria-labelledby="promise-title">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="index">02 — 네 가지 약속</p>
+          <h2 id="promise-title" class="title">더 완전한 방수 기술로<br>안전한 건물을 만듭니다</h2>
+        </div>
+        <ol class="promise-list">
+          <li class="reveal"><span class="pl-no">01</span><b>방수 기준</b><p>방수의 기준을 한 단계 더 높이겠습니다. 프리미엄 방수 페인트 기술로 건물의 수명과 구조적 안전을 지킵니다.</p></li>
+          <li class="reveal"><span class="pl-no">02</span><b>AI·드론</b><p>AI·드론 기술로 더 정밀하게 관리하겠습니다. 에어레카의 데이터 진단으로 위험을 더 빨리 찾습니다.</p></li>
+          <li class="reveal"><span class="pl-no">03</span><b>지속가능</b><p>지속가능한 기술을 개발하겠습니다. 친환경성과 오래가는 성능을 함께 생각합니다.</p></li>
+          <li class="reveal"><span class="pl-no">04</span><b>신뢰</b><p>정직한 시공으로 신뢰를 지키겠습니다. 투명한 공정과 책임 있는 기술을 약속합니다.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 걸어온 길 (내용은 company.js의 HISTORY에서 그린다) -->
+    <section id="history" class="co-sec history" aria-labelledby="history-title">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="index">03 — 걸어온 길</p>
+          <h2 id="history-title" class="title">기술로 쌓아 온 신뢰,<br>시간으로 증명한 성장</h2>
+        </div>
+        <div class="eras" id="eras"></div>
+      </div>
+    </section>
+
+    <!-- 04 특허·인증 -->
+    <section id="certs" class="co-sec certs" aria-labelledby="certs-title">
+      <div class="wrap">
+        <div class="faq-head">
+          <div>
+            <p class="index">04 — 특허·인증</p>
+            <h2 id="certs-title" class="title">기술로 증명하고,<br>인증으로 확인합니다</h2>
+          </div>
+          <div class="seg cert-filter" role="group" aria-label="증서 분류">
+            <span class="seg-bar" aria-hidden="true"></span>
+            <button type="button" class="seg-btn" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="seg-btn" data-filter="patent" aria-pressed="false">특허</button>
+            <button type="button" class="seg-btn" data-filter="eco" aria-pressed="false">환경표지</button>
+            <button type="button" class="seg-btn" data-filter="mark" aria-pressed="false">상표</button>
+          </div>
+        </div>
+        <p class="cert-count" id="cert-count"></p>
+        <ul class="cert-grid" id="cert-grid"></ul>
+      </div>
+    </section>
+
+    <!-- 05 전국 협약사 -->
+    <section id="partners" class="co-sec partners" aria-labelledby="partners-title">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="index">05 — 전국 협약사</p>
+          <h2 id="partners-title" class="title">전국 어디서나<br>펜테크 공법으로</h2>
+          <p class="p-lead">지역을 누르면 그 지역의 협약사를 볼 수 있습니다.</p>
+        </div>
+        <div class="map-wrap">
+          <div class="tile-map" id="tile-map" role="group" aria-label="시·도별 협약사 수"></div>
+          <div class="map-panel" id="map-panel" aria-live="polite">
+            <p class="mp-label" id="mp-label">전국</p>
+            <p class="mp-count"><span id="mp-count">89</span><small>곳</small></p>
+            <p class="mp-desc" id="mp-desc">펜테크 공법을 함께 시공하는 협약사</p>
+            <ul class="mp-list" id="mp-list"></ul>
+            <a class="btn btn-accent" href="consult.html?cat=partner#apply">협약 문의 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 함께하는 일 -->
+    <section id="together" class="co-sec together-sec" aria-labelledby="together-title">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="index">06 — 함께하는 일</p>
+          <h2 id="together-title" class="title">기술이 사람을<br>지켜야 한다는 믿음</h2>
+        </div>
+        <div class="esg">
+          <div class="esg-item reveal"><span class="esg-k">환경</span><b>오래가는 건물</b><p>친환경 인증 방수재와 오래가는 공법으로 재시공과 폐기물을 줄이고, 햇빛 열 반사로 에너지를 아낍니다.</p></div>
+          <div class="esg-item reveal"><span class="esg-k">사회</span><b>사랑의 파란우산</b><p>사단법인을 세워 도움이 필요한 이웃의 주거환경을 방수·도장 기술로 고칩니다.</p></div>
+          <div class="esg-item reveal"><span class="esg-k">투명</span><b>투명한 공정</b><p>계약·시공 과정을 투명하게 하고, 품질과 안전 관리를 문서로 남깁니다.</p></div>
+          <a class="esg-item esg-link reveal" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener"><span class="esg-k">공유</span><b>옥상남TV <span aria-hidden="true">↗</span></b><p>유튜브로 방수 공법과 현장을 숨김없이 공개합니다.</p><span class="watch">채널 보러 가기<span class="sr-only"> (새 창)</span></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <dl class="company">
+        <div><dt>본사 · 기업부설연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd></div>
+        <div><dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd></div>
+        <div><dt>고객문의</dt><dd><a href="tel:1599-7041">1599-7041</a></dd></div>
+      </dl>
+    </div>
+  </footer>
+
+  <!-- 증서 크게 보기 -->
+  <dialog id="viewer" class="cert-viewer" aria-labelledby="cv-title">
+    <div class="cv-head">
+      <p id="cv-title" class="cv-title"></p>
+      <button type="button" class="btn btn-line" data-cv-close>닫기</button>
+    </div>
+    <div class="cv-body">
+      <button type="button" class="cv-nav" id="cv-prev" aria-label="이전 증서">←</button>
+      <img id="cv-img" alt="" width="595" height="842">
+      <button type="button" class="cv-nav" id="cv-next" aria-label="다음 증서">→</button>
+    </div>
+    <p class="cv-count" id="cv-count"></p>
+  </dialog>
+</body>
+</html>

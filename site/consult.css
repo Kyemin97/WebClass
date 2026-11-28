@@ -1,0 +1,129 @@
+/* 상담 쪽 전용. 공통 모양(색·글꼴·버튼·머리글·폼)은 style.css를 함께 쓴다. */
+
+:root { interpolate-size: allow-keywords; }
+.menu a[aria-current="page"] { background: var(--ink); color: var(--white); }
+
+/* ---------- 쪽 머리 ---------- */
+.c-head { padding-top: calc(var(--header-space) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(56px, 7vw, 96px); }
+.c-title { font-size: clamp(40px, 6.4vw, 96px); font-weight: 780; line-height: 1.05; letter-spacing: -0.05em; }
+.c-title em { font-style: normal; color: var(--navy); background: linear-gradient(transparent 62%, rgba(255, 106, 43, 0.45) 62%); }
+.c-head .index > span { animation-delay: 0.1s; }
+.c-title .reveal-line:nth-child(1) > span { animation-delay: 0.2s; }
+.c-title .reveal-line:nth-child(2) > span { animation-delay: 0.32s; }
+
+.c-ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(32px, 4vw, 56px); }
+.way { display: flex; flex-direction: column; gap: 6px; min-height: 180px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; animation: rise 0.8s var(--ease) both; transition: background-color 0.3s, color 0.3s, transform 0.35s var(--ease); }
+.way:nth-child(2) { animation-delay: 0.08s; }
+.way:nth-child(3) { animation-delay: 0.16s; }
+.way:nth-child(4) { animation-delay: 0.24s; }
+.way:hover { transform: translateY(-4px); background: var(--ink); color: var(--white); }
+.way-no { font-size: 15px; font-weight: 700; color: var(--accent); }
+.way b { margin-top: auto; font-size: 24px; font-weight: 780; letter-spacing: -0.03em; }
+.way span:last-child { font-size: 16px; color: var(--muted); }
+.way:hover span:last-child { color: #c4c7dc; }
+.way-tel { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.way-tel span:last-child { color: #c4c7dc; }
+.way-tel b { font-size: 32px; font-variant-numeric: tabular-nums; }
+
+/* ---------- 증상으로 찾기 ---------- */
+.finder { padding-block: clamp(72px, 9vw, 130px); background: var(--ink); color: var(--white); }
+.finder .index { color: #a4a7bf; }
+.finder-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.finder-head .title { color: var(--white); }
+.finder-steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: fs; }
+.finder-steps li { counter-increment: fs; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #9ea1c0; font-weight: 650; transition: background-color 0.4s, color 0.4s; }
+.finder-steps li::before { content: counter(fs); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); font-size: 14px; }
+.finder-steps li.on { background: var(--white); color: var(--ink); }
+.finder-steps li.on::before { background: var(--accent); color: var(--ink); }
+.finder-steps li.done { color: var(--white); }
+
+.f-step.on { animation: step-in 0.6s var(--ease) both; }
+@keyframes step-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+.f-q { margin-bottom: 20px; font-size: 22px; font-weight: 700; }
+.f-options { display: grid; gap: 14px; }
+.f-parts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.f-symptoms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.f-opt { position: relative; display: flex; flex-direction: column; gap: 4px; overflow: hidden; min-height: 96px; padding: 0 0 20px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius); background: rgba(255, 255, 255, 0.04); color: var(--white); font: inherit; text-align: left; cursor: pointer; animation: rise 0.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 0.07s); transition: border-color 0.3s, background-color 0.3s, transform 0.35s var(--ease); }
+.f-opt:hover, .f-opt:focus-visible { border-color: var(--accent); background: rgba(255, 106, 43, 0.12); transform: translateY(-4px); }
+.f-opt img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; margin-bottom: 14px; filter: grayscale(0.6); transition: filter 0.4s; }
+.f-opt:hover img { filter: none; }
+.f-opt b { padding-inline: 20px; font-size: 22px; font-weight: 750; }
+.f-opt span { padding-inline: 20px; font-size: 16px; color: #b9bcd4; }
+.f-symptoms .f-opt { justify-content: center; padding: 20px 56px 20px 0; }
+.f-symptoms .f-opt::after { content: "→"; position: absolute; right: 22px; top: 50%; font-size: 22px; color: var(--accent); transform: translateY(-50%); transition: transform 0.3s var(--ease); }
+.f-symptoms .f-opt:hover::after { transform: translate(5px, -50%); }
+.f-unsure, .f-back { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 0 4px; border: 0; background: transparent; color: #c4c7dc; font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.f-unsure:hover, .f-back:hover { color: var(--white); }
+
+.f-result { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+.r-main, .r-side { padding: clamp(24px, 3vw, 40px); border-radius: var(--radius); }
+.r-main { background: var(--white); color: var(--ink); animation: pop 0.7s var(--ease) both; }
+.r-side { background: rgba(255, 255, 255, 0.08); animation: pop 0.7s var(--ease) 0.15s both; }
+@keyframes pop { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+.r-label { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--accent); }
+.r-name { font-size: clamp(52px, 7vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -0.06em; color: var(--navy); margin-bottom: 18px; }
+.r-why { font-size: 20px; max-width: 32em; }
+.r-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.r-facts li { padding: 6px 14px; border-radius: 999px; background: #f1f1ee; font-size: 16px; font-weight: 650; }
+.r-side b { display: block; margin-bottom: 8px; font-size: 32px; font-weight: 780; letter-spacing: -0.04em; }
+.r-side p { color: #c4c7dc; }
+.r-note { margin-top: 16px; font-size: 16px; color: #a4a7bf; }
+
+/* ---------- 상담 신청 ---------- */
+.apply { padding-block: clamp(72px, 9vw, 130px); }
+.apply-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.apply-side { position: sticky; top: calc(var(--header-space) + 24px); }
+.apply-lead { margin-top: 20px; font-size: 19px; color: var(--muted); }
+.apply-info { display: grid; gap: 14px; margin: 28px 0 0; }
+.apply-info div { padding-top: 14px; border-top: 1px solid var(--line); }
+.apply-info dt { font-size: 15px; color: var(--muted); }
+.apply-info dd { margin: 2px 0 0; font-size: 19px; font-weight: 650; }
+.apply-info a { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+.apply-card { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
+.apply-card #consult-form, .apply-card .done { padding: 0; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.apply-card select.filled { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255, 106, 43, 0.18); transition: box-shadow 1.2s; }
+.apply-card .done { animation: pop 0.6s var(--ease) both; }
+
+/* ---------- 자주 묻는 질문 ---------- */
+.faq { padding-block: clamp(72px, 9vw, 130px); border-top: 1px solid var(--line); }
+.faq-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.faq-filter { grid-template-columns: repeat(5, 1fr); width: min(560px, 100%); }
+.faq-filter .seg-btn { font-size: 18px; }
+.faq-list { border-top: 2px solid var(--ink); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list details.enter { animation: rise 0.5s var(--ease) both; animation-delay: calc(var(--i, 0) * 0.04s); }
+.faq-list summary { position: relative; display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 18px 56px 18px 4px; font-size: clamp(18px, 1.8vw, 22px); font-weight: 700; letter-spacing: -0.02em; list-style: none; cursor: pointer; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: ""; position: absolute; right: 12px; top: 50%; width: 14px; height: 14px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-70%) rotate(45deg); transition: transform 0.35s var(--ease); }
+.faq-list details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq-list summary:hover { color: var(--navy); }
+.q-tag { flex: none; padding: 4px 10px; border-radius: 8px; background: #f1f1ee; font-size: 14px; font-weight: 700; color: var(--muted); }
+.faq-list details p { margin: 0; padding: 0 56px 24px 4px; font-size: 18px; line-height: 1.75; color: #34364a; max-width: 52em; }
+/* 열고 닫을 때 부드럽게 (지원하는 브라우저만) */
+.faq-list details::details-content { block-size: 0; overflow: hidden; transition: block-size 0.4s var(--ease), content-visibility 0.4s allow-discrete; }
+.faq-list details[open]::details-content { block-size: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-list details::details-content { transition: none; }
+}
+
+@media (max-width: 1000px) {
+  .c-ways, .f-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .f-result, .apply-grid { grid-template-columns: minmax(0, 1fr); }
+  .apply-side { position: static; }
+}
+
+@media (max-width: 760px) {
+  .menu a { padding: 0 4px; font-size: 16px; }
+  /* 좁은 화면에서는 지금 쪽 표시를 밑줄로 (검은 바탕 칸은 폭이 넘친다) */
+  .menu a[aria-current="page"] { background: transparent; color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  .c-ways, .f-parts, .f-symptoms, .field-row { grid-template-columns: minmax(0, 1fr); }
+  .way { min-height: 0; }
+  .f-opt img { aspect-ratio: 3 / 1; }
+  .finder-steps li { padding-right: 12px; font-size: 15px; }
+  .faq-filter { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .faq-filter .seg-btn { font-size: 16px; min-height: 48px; }
+  .faq-list summary { align-items: flex-start; flex-direction: column; gap: 6px; padding-right: 44px; }
+  .faq-list details p { padding-right: 8px; }
+}

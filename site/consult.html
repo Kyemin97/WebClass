@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>상담 신청 | ㈜펜테크</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="consult.css">
+  <script src="consult.js" defer></script>
+</head>
+<body class="page-consult">
+  <header class="site-header" id="header">
+    <div class="header-bar">
+      <a class="logo" href="index.html"><img src="https://pentech.kr/images/common/logo_color.webp" alt="㈜펜테크 홈으로" width="154" height="40"></a>
+      <nav class="menu" aria-label="주요 메뉴">
+        <a href="index.html#solutions">공법</a>
+        <a href="index.html#aireka">외벽 진단</a>
+        <a href="company.html">회사</a>
+        <a href="company.html#partners">협약사</a>
+        <a href="consult.html" aria-current="page">상담</a>
+      </nav>
+      <a class="btn btn-accent header-cta" href="#apply">상담 신청</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 쪽 머리 -->
+    <section class="c-head wrap" aria-labelledby="c-title">
+      <p class="index reveal-line"><span>상담 · 견적 · 협약 문의</span></p>
+      <h1 id="c-title" class="c-title">
+        <span class="reveal-line"><span>우리 건물에 맞는 공법,</span></span>
+        <span class="reveal-line"><span><em>두 번</em>만 눌러 찾으세요</span></span>
+      </h1>
+      <div class="c-ways">
+        <a class="way" href="#finder"><span class="way-no">01</span><b>증상으로 공법 찾기</b><span>어디가, 어떻게 문제인지 고르면 맞는 공법을 알려 드립니다</span></a>
+        <a class="way" href="#apply"><span class="way-no">02</span><b>바로 상담 신청</b><span>이미 알고 계시면 바로 남겨 주세요</span></a>
+        <a class="way" href="#faq"><span class="way-no">03</span><b>자주 묻는 질문</b><span>많이 물어보시는 내용을 모았습니다</span></a>
+        <a class="way way-tel" href="tel:1599-7041"><span class="way-no">전화</span><b>1599-7041</b><span>전화로 바로 상담하기</span></a>
+      </div>
+    </section>
+
+    <!-- 증상으로 공법 찾기 -->
+    <section id="finder" class="finder" aria-labelledby="finder-title">
+      <div class="wrap">
+        <div class="finder-head">
+          <div>
+            <p class="index">01 — 증상으로 공법 찾기</p>
+            <h2 id="finder-title" class="title">어디가 문제인가요?</h2>
+          </div>
+          <ol class="finder-steps" aria-label="진행 단계">
+            <li class="on" data-step-dot="1">부위</li>
+            <li data-step-dot="2">증상</li>
+            <li data-step-dot="3">추천</li>
+          </ol>
+        </div>
+
+        <div class="finder-stage" aria-live="polite">
+          <!-- 1단계: 부위 -->
+          <div class="f-step on" data-step="1">
+            <p class="f-q">문제가 있는 곳을 골라 주세요</p>
+            <div class="f-options f-parts">
+              <button type="button" class="f-opt" data-part="roof"><img src="https://pentech.kr/images/about/company/s03_01.webp" alt="" width="612" height="307"><b>지붕 · 옥상</b><span>슬라브 · 슁글 · 기와 · 칼라강판</span></button>
+              <button type="button" class="f-opt" data-part="wall"><img src="https://pentech.kr/images/about/company/s03_02.webp" alt="" width="612" height="307"><b>외벽</b><span>콘크리트 · ALC · 적벽돌 · 타일 · 드라이비트</span></button>
+              <button type="button" class="f-opt" data-part="parking"><img src="https://pentech.kr/images/about/company/s03_03.webp" alt="" width="612" height="307"><b>주차장 · 실내 바닥</b><span>지하주차장 · 창고 · 공장 바닥</span></button>
+              <button type="button" class="f-opt" data-part="road"><img src="https://pentech.kr/images/about/company/s03_04.webp" alt="" width="612" height="307"><b>도로 · 보행로</b><span>경사로 · 어린이 보호구역 · 산책로</span></button>
+            </div>
+            <button type="button" class="f-unsure" data-unsure>잘 모르겠어요, 그냥 상담할게요 →</button>
+          </div>
+
+          <!-- 2단계: 증상 (부위에 맞는 것만 보임) -->
+          <div class="f-step" data-step="2" hidden>
+            <p class="f-q" id="f-q2">어떤 증상인가요?</p>
+            <div class="f-options f-symptoms" id="f-symptoms"></div>
+            <button type="button" class="f-back" data-back="1">← 부위 다시 고르기</button>
+          </div>
+
+          <!-- 3단계: 추천 -->
+          <div class="f-step" data-step="3" hidden>
+            <div class="f-result" id="f-result">
+              <div class="r-main">
+                <p class="r-label">추천 공법</p>
+                <h3 class="r-name" id="r-name">루프가드</h3>
+                <p class="r-why" id="r-why"></p>
+                <ul class="r-facts" id="r-facts"></ul>
+                <div class="actions">
+                  <a class="btn btn-accent" href="#apply" id="r-apply">이 공법으로 상담 신청 <span class="arrow" aria-hidden="true">→</span></a>
+                  <button type="button" class="btn btn-line" data-back="1">처음부터 다시</button>
+                </div>
+              </div>
+              <div class="r-side" id="r-side" hidden>
+                <p class="r-label">함께 보면 좋아요</p>
+                <b id="r-side-name"></b>
+                <p id="r-side-why"></p>
+              </div>
+            </div>
+            <p class="r-note">정확한 공법은 현장 상태를 확인한 뒤 정합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 상담 신청 -->
+    <section id="apply" class="apply" aria-labelledby="apply-title">
+      <div class="wrap apply-grid">
+        <div class="apply-side">
+          <p class="index">02 — 상담 신청</p>
+          <h2 id="apply-title" class="title">남겨 주시면<br>연락드립니다</h2>
+          <p class="apply-lead">건물 상태를 듣고 맞는 공법과 진행 방법을 안내해 드립니다. 협약을 원하시는 업체도 이 양식으로 문의해 주세요.</p>
+          <dl class="apply-info">
+            <div><dt>전화 상담</dt><dd><a href="tel:1599-7041">1599-7041</a></dd></div>
+            <div><dt>본사</dt><dd>인천광역시 서해구 보도진로73번길 10</dd></div>
+          </dl>
+        </div>
+
+        <div class="apply-card">
+          <form id="consult-form" novalidate>
+            <div class="field" id="select-field">
+              <label for="category">상담 항목 <em>필수</em></label>
+              <select id="category" name="category" aria-describedby="category-error">
+                <option value="">항목을 골라 주세요</option>
+              </select>
+              <p class="hint" id="from-finder" hidden>증상으로 찾은 공법이 들어가 있습니다. 바꿀 수 있습니다.</p>
+              <p class="error" id="category-error"></p>
+            </div>
+
+            <fieldset class="field kind" id="kind-field">
+              <legend>원하시는 것</legend>
+              <div class="kind-options">
+                <label class="kind-opt"><input type="radio" name="kind" value="상담" checked><span>상담만 받고 싶어요</span></label>
+                <label class="kind-opt"><input type="radio" name="kind" value="견적"><span>견적도 받고 싶어요</span></label>
+              </div>
+              <p class="hint" id="kind-hint" hidden>견적은 건물 종류와 대략적인 면적을 상담 내용에 함께 적어 주시면 더 정확합니다.</p>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="name">이름 <em>필수</em></label>
+                <input id="name" name="name" type="text" maxlength="20" autocomplete="off" aria-describedby="name-error">
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="phone">연락처 <em>필수</em></label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="15" autocomplete="off" placeholder="예: 010-0000-0000" aria-describedby="phone-error">
+                <p class="error" id="phone-error"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="building">건물 이름 또는 업체명 <span class="optional">선택</span></label>
+              <input id="building" name="building" type="text" maxlength="40" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="message">상담 내용 <em>필수</em></label>
+              <textarea id="message" name="message" rows="5" maxlength="500" placeholder="예: 옥상 모서리에서 비가 새요" aria-describedby="message-count message-error"></textarea>
+              <p class="count-text" id="message-count">0 / 500자</p>
+              <p class="error" id="message-error"></p>
+            </div>
+
+            <div class="field">
+              <label class="check" for="agree">
+                <input id="agree" name="agree" type="checkbox" aria-describedby="agree-error">
+                <span>개인정보 수집에 동의합니다. <em>필수</em></span>
+              </label>
+              <p class="hint">문의에 대한 회신 목적으로만 사용되며, 문의 응대 후 파기됩니다.</p>
+              <p class="error" id="agree-error"></p>
+            </div>
+
+            <button type="submit" class="btn btn-accent wide">상담 신청하기</button>
+          </form>
+
+          <div id="consult-done" class="done" hidden>
+            <p class="done-title" id="done-title" tabindex="-1">상담 신청이 접수되었습니다</p>
+            <p>담당자가 확인한 뒤 남겨 주신 연락처로 연락드리겠습니다.</p>
+            <p>상담 항목: <strong id="done-category"></strong></p>
+            <p id="done-kind-row">원하시는 것: <strong id="done-kind"></strong></p>
+            <button type="button" class="btn btn-line" id="done-again">다른 내용 더 남기기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="faq-head">
+          <div>
+            <p class="index">03 — 자주 묻는 질문</p>
+            <h2 id="faq-title" class="title">많이 물어보세요</h2>
+          </div>
+          <div class="seg faq-filter" role="group" aria-label="질문 분류">
+            <span class="seg-bar" aria-hidden="true"></span>
+            <button type="button" class="seg-btn" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="seg-btn" data-filter="roof" aria-pressed="false">지붕</button>
+            <button type="button" class="seg-btn" data-filter="wall" aria-pressed="false">외벽</button>
+            <button type="button" class="seg-btn" data-filter="floor" aria-pressed="false">바닥</button>
+            <button type="button" class="seg-btn" data-filter="term" aria-pressed="false">용어</button>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <details data-cat="roof"><summary><span class="q-tag">지붕</span>경사진 지붕에도 방수공사를 할 수 있나요?</summary>
+            <p>네, 가능합니다. 루프가드는 복합시트에 방수재를 충분히 적셔 붙이는 방식이라 평지붕뿐 아니라 경사지붕에도 안정적인 방수층을 만들 수 있습니다. 경사 각도와 지붕 형태, 지금 마감 상태에 따라 방법이 달라지므로 진단 후 정합니다.</p></details>
+          <details data-cat="roof"><summary><span class="q-tag">지붕</span>기존 방수층을 모두 걷어내야 하나요?</summary>
+            <p>기존 방수층이 구조적으로 안정되어 있으면 걷어내지 않고 덧씌워 시공할 수 있어, 공사 기간과 폐기물 비용을 줄일 수 있습니다. 다만 심하게 파손되었거나 아래 콘크리트가 약해진 곳은 제거한 뒤 시공합니다.</p></details>
+          <details data-cat="roof"><summary><span class="q-tag">지붕</span>금속기와가 찌그러졌는데 교체해야 하나요?</summary>
+            <p>실리콘으로 틈을 막는 것은 응급처치에 그쳐 다시 새는 경우가 많습니다. 루프가드는 복합시트가 기와의 굴곡을 따라 방수층을 만들기 때문에, 기와를 바꾸지 않고도 누수를 해결할 수 있습니다.</p></details>
+          <details data-cat="roof"><summary><span class="q-tag">지붕</span>단독주택은 직접 시공할 수도 있나요?</summary>
+            <p>조건에 따라 일부 가능합니다. 지붕 구조가 단순하고 경사가 높지 않으며 누수 원인이 분명한 곳은, 진단 상담과 펜테크의 시공 설명서에 따라 직접 시공하도록 안내해 드립니다. 경사가 높거나 기와처럼 숙련이 필요한 곳은 전문 시공을 권합니다.</p></details>
+          <details data-cat="wall"><summary><span class="q-tag">외벽</span>작은 균열도 꼭 보수해야 하나요?</summary>
+            <p>네. 처음에는 머리카락처럼 가늘어도 빗물이 스며들고 얼었다 녹기를 반복하면 빠르게 커집니다. 작을 때 보수하면 공사 범위와 비용을 크게 줄일 수 있습니다.</p></details>
+          <details data-cat="wall"><summary><span class="q-tag">외벽</span>실리콘이나 페인트만 발라도 되지 않나요?</summary>
+            <p>잠깐은 괜찮아 보여도 겉만 막기 때문에 다시 갈라지기 쉽습니다. 균열 안쪽을 보강하고 방수층을 만들어야 누수가 다시 생기지 않습니다.</p></details>
+          <details data-cat="wall"><summary><span class="q-tag">외벽</span>꼭대기 층 경사 난간벽(파라펫)은 외벽인가요?</summary>
+            <p>외벽처럼 보이지만 빗물이 들어오고 고이는 자리라 지붕에 가까운 부위입니다. 코킹과 수성 도장만으로는 부족하고, 지붕과 같은 기준으로 방수해야 합니다.</p></details>
+          <details data-cat="wall"><summary><span class="q-tag">외벽</span>드라이비트나 타일 외벽도 방수할 수 있나요?</summary>
+            <p>누수 원인과 부위에 따라 가능합니다. 기존 무늬와 색상을 최대한 살리는 마감도 고를 수 있으며, 적용 여부는 진단 후 정확히 판단합니다.</p></details>
+          <details data-cat="floor"><summary><span class="q-tag">바닥</span>주차장 바닥 공사 후 언제부터 다닐 수 있나요?</summary>
+            <p>현장 조건에 따라 다르지만, 보통 사람은 다음 날 오전부터, 차량은 시공 24시간 뒤부터 다닐 수 있습니다. 구간을 나눠 시공해 입주민 불편을 줄입니다.</p></details>
+          <details data-cat="floor"><summary><span class="q-tag">바닥</span>지하주차장 공사 냄새 민원이 걱정됩니다</summary>
+            <p>펜터가드는 시너가 아닌 천연 성분 경화제를 써서, 일반 에폭시·우레탄 바닥 도장보다 작업 중과 작업 후 냄새가 훨씬 적습니다.</p></details>
+          <details data-cat="floor"><summary><span class="q-tag">바닥</span>겨울에도 시공할 수 있나요?</summary>
+            <p>혹한기를 빼면, 낮 기온과 바닥 온도 등 조건이 맞을 때 시공할 수 있습니다. 품질을 지킬 수 없는 조건이면 시기를 조정합니다.</p></details>
+          <details data-cat="floor"><summary><span class="q-tag">바닥</span>폴리우레아는 우레탄·에폭시와 무엇이 다른가요?</summary>
+            <p>에폭시의 단단함과 우레탄의 늘어나는 성질을 함께 갖춘 소재입니다. 30초 안팎이면 표면이 굳어 공사 기간을 크게 줄일 수 있습니다.</p></details>
+          <details data-cat="term"><summary><span class="q-tag">용어</span>하도·중도·상도가 무엇인가요?</summary>
+            <p>하도는 바닥면과 방수재가 잘 붙도록 먼저 바르는 바탕칠, 중도는 실제로 물을 막는 가운데 층, 상도는 방수층을 햇빛·마모·오염에서 지키는 마감칠입니다.</p></details>
+          <details data-cat="term"><summary><span class="q-tag">용어</span>함침이 무엇인가요?</summary>
+            <p>방수재가 시트 안쪽까지 충분히 스며들도록 적시는 공정입니다. 겉만 바르는 것보다 훨씬 오래갑니다.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <dl class="company">
+        <div><dt>본사 · 기업부설연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd></div>
+        <div><dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd></div>
+        <div><dt>고객문의</dt><dd><a href="tel:1599-7041">1599-7041</a></dd></div>
+      </dl>
+    </div>
+  </footer>
+</body>
+</html>

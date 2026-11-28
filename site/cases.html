@@ -47,7 +47,10 @@
           <button type="button" class="seg-btn" data-filter="wall" aria-pressed="false">외벽</button>
           <button type="button" class="seg-btn" data-filter="floor" aria-pressed="false">바닥</button>
         </div>
-        <p class="cs-count" id="cs-count" aria-live="polite"></p>
+        <div class="cs-status">
+          <button type="button" class="cs-method" id="cs-method" hidden><span id="cs-method-name"></span> <span aria-hidden="true">✕</span></button>
+          <p class="cs-count" id="cs-count" aria-live="polite"></p>
+        </div>
       </div>
     </div>
 

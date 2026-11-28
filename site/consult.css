@@ -65,6 +65,16 @@
 .r-why { font-size: 20px; max-width: 32em; }
 .r-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
 .r-facts li { padding: 6px 14px; border-radius: 999px; background: #f1f1ee; font-size: 16px; font-weight: 650; }
+/* 찾은 공법의 시공 현장: 롤러로 칠하듯 왼쪽부터 차례로 나타남 */
+.r-cases { margin: 0 0 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.r-case-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 6px; padding: 0; list-style: none; }
+.r-case-list li { animation: case-paint 0.8s cubic-bezier(0.45, 0, 0.35, 1) both; animation-delay: calc(0.35s + var(--i, 0) * 0.15s); }
+.r-case-list a { display: block; color: var(--ink); text-decoration: none; }
+.r-case-list img { display: block; width: 100%; aspect-ratio: 378 / 272; object-fit: cover; border-radius: 10px; transition: transform 0.5s var(--ease); }
+.r-case-list a:hover img { transform: scale(1.04); }
+.r-case-list span { display: block; margin-top: 6px; font-size: 15px; font-weight: 650; line-height: 1.35; }
+@keyframes case-paint { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .r-case-list li { animation: none; } }
 .r-side b { display: block; margin-bottom: 8px; font-size: 32px; font-weight: 780; letter-spacing: -0.04em; }
 .r-side p { color: #c4c7dc; }
 .r-note { margin-top: 16px; font-size: 16px; color: #a4a7bf; }

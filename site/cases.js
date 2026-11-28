@@ -13,6 +13,11 @@ const el = (tag, className, text) => {
 };
 
 const PART_NAMES = { roof: '지붕', wall: '외벽', floor: '바닥' };
+// 공법 쪽에서 「cases.html?method=roofguard」로 들어오면 그 공법 현장만 보여 준다.
+const METHOD_KEYS = { roofguard: '루프가드', wallguard: '월터가드', penterguard: '펜터가드', roadguard: '로드가드', polyurea: '폴리우레아' };
+let method = null;
+const matchPart = (part) => filter === 'all' || part === filter;
+const matchMethod = (name) => !method || name === method;
 
 /* ---------- 자료: 펜테크 공법 페이지 「적용 사례」 사진 (2026-11-27 기준) ---------- */
 const PHOTO_ROOT = 'https://pentech.kr/images/technology/';
@@ -470,7 +475,7 @@ narrowMq.addEventListener('change', () => setView(view));
 window.addEventListener('resize', () => { if (view === 'ring') layoutRing(); });
 
 function renderPhotos() {
-  shownPhotos = PHOTOS.filter(([part]) => filter === 'all' || part === filter);
+  shownPhotos = PHOTOS.filter(([part, name]) => matchPart(part) && matchMethod(name));
   sortedPhotos = PART_ORDER.flatMap((part) => shownPhotos.filter((p) => p[0] === part));
   listPage = 0;
   renderGrid();
@@ -516,7 +521,7 @@ viewer.addEventListener('keydown', (event) => {
 function renderVideos() {
   const box = $('#video-groups');
   box.replaceChildren();
-  VIDEO_GROUPS.filter(([part]) => filter === 'all' || part === filter).forEach(([part, name, method, videos], index) => {
+  VIDEO_GROUPS.filter(([part, , name]) => matchPart(part) && matchMethod(name)).forEach(([part, name, method, videos], index) => {
     const group = el('div', 'v-group');
     const head = el('div', 'v-group-head');
     head.append(el('b', '', PART_NAMES[part]), el('h3', '', name), el('span', '', `${method} · 영상 ${videos.length}개`));
@@ -559,7 +564,7 @@ function moveSegBar() {
 }
 
 function updateCount() {
-  const videoCount = VIDEO_GROUPS.filter(([part]) => filter === 'all' || part === filter)
+  const videoCount = VIDEO_GROUPS.filter(([part, , name]) => matchPart(part) && matchMethod(name))
     .reduce((sum, group) => sum + group[3].length, 0);
   const count = $('#cs-count');
   count.replaceChildren(
@@ -570,6 +575,8 @@ function updateCount() {
 
 function applyFilter(next) {
   filter = next;
+  // 고른 부위에 그 공법 현장이 없으면 공법 거르기를 푼다 (예: 루프가드 + 바닥).
+  if (method && !PHOTOS.some(([part, name]) => matchPart(part) && name === method)) setMethod(null);
   $$('.cs-filter .seg-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === next)));
   moveSegBar();
   renderPhotos();
@@ -586,8 +593,28 @@ $$('.cs-filter .seg-btn').forEach((button) => {
   });
 });
 
-// 「cases.html?part=wall」처럼 들어오면 그 부위부터 보여 준다.
-const linkedPart = new URLSearchParams(window.location.search).get('part');
+// 공법 거르기 표시: 「루프가드 ✕」를 누르면 풀린다.
+const methodChip = $('#cs-method');
+function setMethod(name) {
+  method = name;
+  methodChip.hidden = !name;
+  if (name) {
+    $('#cs-method-name').textContent = name;
+    methodChip.setAttribute('aria-label', `${name} 거르기 풀기`);
+  }
+}
+methodChip.addEventListener('click', () => {
+  setMethod(null);
+  const url = new URL(window.location.href);
+  url.searchParams.delete('method');
+  history.replaceState(null, '', url);
+  applyFilter(filter);
+});
+
+// 「cases.html?part=wall」이나 「?method=roofguard」로 들어오면 그것부터 보여 준다.
+const params = new URLSearchParams(window.location.search);
+const linkedPart = params.get('part');
+setMethod(METHOD_KEYS[params.get('method')] || null);
 applyFilter(linkedPart in PART_NAMES ? linkedPart : 'all');
 setView(view);
 window.addEventListener('resize', moveSegBar);

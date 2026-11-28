@@ -6,6 +6,9 @@
 .cs-filter-bar { position: sticky; top: 88px; z-index: 20; padding-block: 10px; background: var(--paper); border-block: 1px solid var(--line); }
 .cs-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
 .cs-filter { grid-template-columns: repeat(4, 1fr); width: min(460px, 100%); }
+.cs-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.cs-method { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent); color: var(--ink); font: inherit; font-size: 16px; font-weight: 750; cursor: pointer; animation: rise 0.5s var(--ease) both; }
+.cs-method:hover { background: var(--ink); color: var(--white); }
 .cs-count { margin: 0; font-size: 17px; color: var(--muted); }
 .cs-count b { color: var(--ink); }
 

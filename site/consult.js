@@ -17,6 +17,43 @@ const CATEGORIES = {
   partner: '협약 문의'
 };
 
+// 찾은 공법의 시공 현장 (펜테크 공법 페이지 「적용 사례」 사진)
+const CASE_ROOT = 'https://pentech.kr/images/technology/';
+const CASES = {
+  '루프가드': ['roofguard', [['list_01/example_11.webp', '부산 LG메트로시티'], ['list_01/example_09.webp', '삼척 교동 코아루타워 아파트'], ['list_01/example_10.webp', '고양 옥빛마을 일신 13단지 아파트']]],
+  '월터가드': ['wallguard', [['list_02/example_01.webp', 'DMC한양아파트'], ['list_02/example_03.webp', '포항 삼도아파트'], ['list_02/example_05.webp', '서초 래미안아파트']]],
+  '펜터가드': ['penterguard', [['list_03/example_01.webp', '아파트 지하주차장'], ['list_03/example_03.webp', '쇼핑몰 주차장'], ['list_03/example_04.webp', '물류센터 주차구역']]],
+  '로드가드': ['roadguard', [['list_04/example_01.webp', '횡단보도·어린이 보호구역'], ['list_04/example_02.webp', '경사 보행로'], ['list_04/example_03.webp', '학교 주변 보도']]],
+  '폴리우레아': ['polyurea', [['list_05/example_05.webp', '인천환경관리공단 옥상방수'], ['list_05/example_01.webp', '광주시민체육관 야외 수영장'], ['list_05/example_03.webp', '호원고등학교 지하주차장']]]
+};
+
+function showCases(name) {
+  const box = $('#r-cases');
+  const found = CASES[name];
+  box.hidden = !found;
+  if (!found) return;
+  const [key, photos] = found;
+  const link = `cases.html?method=${key}`;
+  $('#r-cases-more').href = link;
+  $('#r-case-list').replaceChildren(...photos.map(([file, place], index) => {
+    const li = document.createElement('li');
+    li.style.setProperty('--i', index);
+    const a = document.createElement('a');
+    a.href = link;
+    const img = document.createElement('img');
+    img.src = CASE_ROOT + file;
+    img.alt = '';
+    img.width = 378;
+    img.height = 272;
+    img.loading = 'lazy';
+    const cap = document.createElement('span');
+    cap.textContent = place;
+    a.append(img, cap);
+    li.append(a);
+    return li;
+  }));
+}
+
 // 증상 목록: [증상, 설명, 추천 결과]
 const SYMPTOMS = {
   roof: {
@@ -174,6 +211,7 @@ function showResult(key) {
     li.textContent = fact;
     return li;
   }));
+  showCases(result.name);
   $('#r-side').hidden = !result.side;
   if (result.side) {
     $('#r-side-name').textContent = result.side[0];

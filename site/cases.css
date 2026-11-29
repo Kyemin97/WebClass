@@ -37,7 +37,7 @@
 .ring-thumb.on { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ring-label { position: absolute; left: 0; top: 0; z-index: 150; display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; font-size: 17px; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(11, 12, 30, 0.35); transition: background-color 0.25s, color 0.25s; }
 .ring-label b { font-weight: 800; }
-.ring-label span { font-size: 14px; color: var(--muted); }
+.ring-label span { font-size: 15px; color: var(--muted); }
 .ring-label:hover { background: var(--ink); color: var(--white); }
 .ring-label:hover span { color: #c9cad6; }
 .ring-center { position: absolute; left: 50%; top: 50%; z-index: 60; width: clamp(300px, 40%, 520px); padding: 0; overflow: hidden; border: 0; border-radius: 20px; background: #111; color: var(--white); font: inherit; text-align: left; cursor: zoom-in; transform: translate(-50%, -50%); box-shadow: 0 30px 60px -24px rgba(11, 12, 30, 0.55); }
@@ -166,7 +166,7 @@
   .pg-arrow { padding: 0 12px; }
   .sl-part, .sl-method { display: none; }
   .sl-place b { display: block; font-size: 18px; }
-  .sl-meta { display: block; font-size: 14px; color: var(--muted); }
+  .sl-meta { display: block; font-size: 15px; color: var(--muted); }
   .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .photo-cap { padding: 28px 10px 8px; }
   .photo-cap b { font-size: 15px; }

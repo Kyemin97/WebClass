@@ -480,21 +480,7 @@ form.addEventListener('submit', (event) => {
   $('#done-title').focus();
 });
 
-/* ---------- 첫 화면 아래 막대: 사진 번호·설명·진행 막대, 부위 바로가기 ---------- */
-const SLIDE_CAPTIONS = ['방수 도장', '아파트 외벽', '단지 전체'];
-function showSlideInfo(index) {
-  $('#slide-no').textContent = String(index + 1).padStart(2, '0');
-  $('#slide-cap').textContent = SLIDE_CAPTIONS[index];
-  const bar = $('#slide-progress');
-  bar.classList.remove('run');
-  void bar.offsetWidth;
-  if (!reduceMotion) bar.classList.add('run');
-}
-showSlideInfo(0);
-new MutationObserver(() => {
-  showSlideInfo(slides.findIndex((slide) => slide.classList.contains('on')));
-}).observe($('.intro-media'), { subtree: true, attributes: true, attributeFilter: ['class'] });
-
+/* ---------- 첫 화면 아래 막대: 부위 바로가기 ---------- */
 $$('[data-go]').forEach((link) => {
   link.addEventListener('click', () => selectPart(link.dataset.go));
 });

@@ -116,6 +116,22 @@
   mega.addEventListener('click', (event) => { if (event.target.closest('a')) closeMenu(); });
   desktop.addEventListener('change', closeMenu);
 
+  /* ---------- 휴대폰 아래 고정 막대: 전화 상담 · 상담 신청 ----------
+     머리글이 숨어도 늘 누를 수 있게. 상담 신청은 머리글 버튼을 그대로 복사한다
+     (메인은 팝업, 상담 쪽은 신청 칸, 다른 쪽은 상담 쪽 신청 칸) */
+  const cta = header.querySelector('.header-cta');
+  if (cta) {
+    const bar = make('div', 'm-bar');
+    const tel = make('a', 'btn btn-line m-tel', '전화 상담');
+    tel.href = 'tel:1599-7041';
+    tel.setAttribute('aria-label', '전화 상담 1599-7041');
+    const apply = cta.cloneNode(true);
+    apply.classList.remove('header-cta');
+    bar.append(tel, apply);
+    document.body.append(bar);
+    document.body.classList.add('has-m-bar');
+  }
+
   /* ---------- 내리면 숨고 올리면 나타나기, 첫 화면 위 투명 ---------- */
   const hero = document.querySelector('.intro');
   let lastY = window.scrollY;

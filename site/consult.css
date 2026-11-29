@@ -17,7 +17,8 @@
 .way:nth-child(3) { animation-delay: 0.16s; }
 .way:nth-child(4) { animation-delay: 0.24s; }
 .way:hover { transform: translateY(-4px); background: var(--ink); color: var(--white); }
-.way-no { font-size: 15px; font-weight: 700; color: var(--accent); }
+.way-no { font-size: 15px; font-weight: 700; color: var(--accent-ink); }
+.way-tel .way-no { color: var(--accent); }
 .way b { margin-top: auto; font-size: 24px; font-weight: 780; letter-spacing: -0.03em; }
 .way span:last-child { font-size: 16px; color: var(--muted); }
 .way:hover span:last-child { color: #c4c7dc; }
@@ -61,6 +62,7 @@
 .r-side { background: rgba(255, 255, 255, 0.08); animation: pop 0.7s var(--ease) 0.15s both; }
 @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
 .r-label { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--accent); }
+.r-main .r-label { color: var(--accent-ink); }
 .r-name { font-size: clamp(52px, 7vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -0.06em; color: var(--navy); margin-bottom: 18px; }
 .r-why { font-size: 20px; max-width: 32em; }
 .r-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
@@ -109,7 +111,7 @@
 .faq-list summary::after { content: ""; position: absolute; right: 12px; top: 50%; width: 14px; height: 14px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-70%) rotate(45deg); transition: transform 0.35s var(--ease); }
 .faq-list details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
 .faq-list summary:hover { color: var(--navy); }
-.q-tag { flex: none; padding: 4px 10px; border-radius: 8px; background: #f1f1ee; font-size: 14px; font-weight: 700; color: var(--muted); }
+.q-tag { flex: none; padding: 4px 10px; border-radius: 8px; background: #f1f1ee; font-size: 15px; font-weight: 700; color: var(--muted); }
 .faq-list details p { margin: 0; padding: 0 56px 24px 4px; font-size: 18px; line-height: 1.75; color: #34364a; max-width: 52em; }
 /* 열고 닫을 때 부드럽게 (지원하는 브라우저만) */
 .faq-list details::details-content { block-size: 0; overflow: hidden; transition: block-size 0.4s var(--ease), content-visibility 0.4s allow-discrete; }
@@ -143,7 +145,7 @@
 .doc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
 .doc { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 124px; padding: 24px 60px 24px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink); text-decoration: none; transition: border-color 0.25s, transform 0.35s var(--ease); }
 .doc:hover, .doc:focus-visible { border-color: var(--ink); transform: translateY(-3px); }
-.doc-kind { font-size: 14px; font-weight: 700; color: var(--accent); }
+.doc-kind { font-size: 15px; font-weight: 700; color: var(--accent-ink); }
 .doc b { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
 .doc-desc { font-size: 16px; color: var(--muted); }
 .doc-go { position: absolute; right: 24px; top: 50%; font-size: 22px; transform: translateY(-50%); transition: transform 0.3s var(--ease); }

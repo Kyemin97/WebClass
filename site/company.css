@@ -34,7 +34,7 @@
 .eras { margin-top: 48px; }
 .era { margin-bottom: 56px; }
 .era-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
-.era-head b { font-size: 15px; font-weight: 700; color: var(--accent); }
+.era-head b { font-size: 15px; font-weight: 700; color: var(--accent-ink); }
 .era-head span { font-size: clamp(22px, 2.4vw, 30px); font-weight: 750; letter-spacing: -0.03em; }
 .year { display: grid; grid-template-columns: minmax(120px, 280px) minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .year-no { position: sticky; top: calc(var(--header-space) + 16px); align-self: start; margin: 0; font-size: clamp(44px, 5.4vw, 84px); font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: var(--navy); }
@@ -54,7 +54,7 @@
 .cert-btn { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
 .cert-btn img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 12px; background: var(--white); transition: transform 0.4s var(--ease), box-shadow 0.4s; }
 .cert-btn:hover img, .cert-btn:focus-visible img { transform: translateY(-6px); box-shadow: 0 20px 40px -24px rgba(11, 12, 30, 0.55); }
-.cert-kind { display: block; margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--accent); }
+.cert-kind { display: block; margin-top: 10px; font-size: 15px; font-weight: 700; color: var(--accent-ink); }
 .cert-name { display: block; font-size: 16px; font-weight: 650; line-height: 1.45; }
 
 .cert-viewer { width: min(720px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 24px; overflow: auto; }
@@ -86,7 +86,7 @@
 .t-num { font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
 .tile.empty .t-num { font-size: 18px; font-weight: 600; }
 .map-panel { position: sticky; top: calc(var(--header-space) + 24px); padding: clamp(24px, 3vw, 36px); border-radius: var(--radius); background: var(--white); color: var(--ink); }
-.mp-label { margin: 0; font-size: 18px; font-weight: 700; color: var(--accent); }
+.mp-label { margin: 0; font-size: 18px; font-weight: 700; color: var(--accent-ink); }
 .mp-count { margin: 4px 0 4px; font-size: clamp(64px, 7vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: var(--navy); font-variant-numeric: tabular-nums; }
 .mp-count small { margin-left: 4px; font-size: 0.32em; font-weight: 700; letter-spacing: 0; }
 .mp-desc { color: var(--muted); }
@@ -106,7 +106,8 @@
 .esg-card > img { width: 100%; aspect-ratio: 589 / 367; object-fit: cover; }
 .esg-body { padding: 24px 24px 28px; }
 .esg-k { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--navy); }
-.esg-k b { font-size: 26px; font-weight: 800; color: var(--accent); }
+.esg-k b { font-size: 26px; font-weight: 800; color: var(--accent-ink); }
+.umbrella .esg-k b { color: var(--accent); }
 .esg-card h3 { margin-bottom: 16px; font-size: 21px; line-height: 1.4; letter-spacing: -0.02em; }
 .esg-checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .esg-checks li { position: relative; padding: 10px 12px 10px 42px; border-radius: 10px; background: #f4f4f1; font-size: 16px; line-height: 1.45; }
@@ -141,7 +142,7 @@
   .year-no { position: static; }
   .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .tile { padding: 8px; border-radius: 10px; }
-  .t-name { font-size: 14px; }
+  .t-name { font-size: 15px; }
   .cv-body { grid-template-columns: 44px minmax(0, 1fr) 44px; }
   .cv-nav { width: 44px; height: 44px; }
 }

@@ -44,12 +44,12 @@ const PHOTOS = [
   ['roof', '루프가드', '슬라브 지붕 시공 완료', 'list_01/example_05.webp'],
   ['wall', '월터가드', '경동아파트', 'list_02/example_08.webp'],
   ['floor', '펜터가드', '물류센터 주차구역', 'list_03/example_04.webp'],
-  ['roof', '폴리우레아', '인천환경관리공단 옥상방수', 'list_05/example_05.webp'],
+  ['roof', '폴리우레아', '인천환경공단 옥상방수', 'list_05/example_05.webp'],
   ['floor', '로드가드', '학교 주변 보도', 'list_04/example_03.webp'],
   ['roof', '루프가드', '슁글 지붕 시공 완료', 'list_01/example_02.webp'],
   ['floor', '폴리우레아', '남동럭비경기장 스탠드 방수', 'list_05/example_04.webp'],
   ['roof', '루프가드', '기와 지붕 시공 완료', 'list_01/example_04.webp'],
-  ['floor', '펜터가드', '서산 서정 운산마을 아파트', 'list_03/example_05.webp'],
+  ['floor', '펜터가드', '서산 서정운산마을 아파트', 'list_03/example_05.webp'],
   ['roof', '루프가드', '슬라브 지붕 시공 완료', 'list_01/example_06.webp'],
   ['floor', '로드가드', '학교 운동장 스탠드', 'list_04/example_04.webp'],
   ['roof', '루프가드', '기타 지붕 시공 완료', 'list_01/example_07.webp'],
@@ -112,7 +112,7 @@ const VIDEO_GROUPS = [
     ['lHHShmBjngA', '지하주차장 바닥재 펜터가드'],
     ['4mUDoZ0Jqx4', '냄새·소음 걱정 없는 주차장 바닥공사']
   ]],
-  ['floor', '도막형 바닥재 · 미끄럼방지', '로드가드', [
+  ['floor', '도막형바닥재 · 미끄럼방지', '로드가드', [
     ['FCAdFuHo1nE', '도막형바닥재 스텐실 시공']
   ]],
   ['floor', '주차장 · 바닥 방수', '폴리우레아', [

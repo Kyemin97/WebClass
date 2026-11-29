@@ -24,7 +24,7 @@ const CASES = {
   '월터가드': ['wallguard', [['list_02/example_01.webp', 'DMC한양아파트'], ['list_02/example_03.webp', '포항 삼도아파트'], ['list_02/example_05.webp', '서초 래미안아파트']]],
   '펜터가드': ['penterguard', [['list_03/example_01.webp', '아파트 지하주차장'], ['list_03/example_03.webp', '쇼핑몰 주차장'], ['list_03/example_04.webp', '물류센터 주차구역']]],
   '로드가드': ['roadguard', [['list_04/example_01.webp', '횡단보도·어린이 보호구역'], ['list_04/example_02.webp', '경사 보행로'], ['list_04/example_03.webp', '학교 주변 보도']]],
-  '폴리우레아': ['polyurea', [['list_05/example_05.webp', '인천환경관리공단 옥상방수'], ['list_05/example_01.webp', '광주시민체육관 야외 수영장'], ['list_05/example_03.webp', '호원고등학교 지하주차장']]]
+  '폴리우레아': ['polyurea', [['list_05/example_05.webp', '인천환경공단 옥상방수'], ['list_05/example_01.webp', '광주시민체육관 야외 수영장'], ['list_05/example_03.webp', '호원고등학교 지하주차장']]]
 };
 
 function showCases(name) {
@@ -144,7 +144,7 @@ const RESULTS = {
   },
   roadguardSign: {
     name: '로드가드', cat: 'road',
-    why: '선명한 색의 미끄럼방지 포장과 도막형 바닥재로 글자·기호·무늬를 바닥에 직접 표시합니다.',
+    why: '선명한 색의 미끄럼방지 포장과 도막형바닥재로 글자·기호·무늬를 바닥에 직접 표시합니다.',
     facts: ['선명한 색상', '스텐실 글자·무늬', '어린이·노인 보호구역'],
     side: null
   }

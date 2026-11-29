@@ -108,6 +108,8 @@ dialog:focus, dialog:focus-visible, [tabindex="-1"]:focus { outline: none; }
 .menu a, .header-cta, .header-story { white-space: nowrap; }
 /* 태블릿 폭: 머리글의 「펜테크 이야기」는 첫 화면 아래 막대에도 있으니 숨겨 메뉴가 두 줄로 깨지지 않게 */
 @media (max-width: 1100px) { .header-story { display: none; } }
+/* 넓은 화면에서는 머리글의 「펜테크 이야기」만 남기고, 첫 화면 아래 버튼은 숨긴다 (한 화면에 하나만) */
+@media (min-width: 1101px) { .intro-bar .intro-story { display: none; } }
 
 /* ---------- 첫 화면 ---------- */
 /* ---------- 첫 화면: 슬로건 ---------- */

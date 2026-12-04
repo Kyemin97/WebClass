@@ -11,7 +11,7 @@
   --navy: #181c61; --navy-hover: #2a3092; --navy-tint: #b7bbff; --accent: #ff8a4c;
   --mono: Pretendard, system-ui, sans-serif;
   --hh: 76px; --sh: 64px;
-  --px: clamp(56px, 6vw, 96px); --pr: max(var(--px), 72px); --pb: 92px;
+  --px: clamp(56px, 6vw, 96px); --pr: max(var(--px), 72px); --pb: 92px; --mw: 124px;
 }
 * { box-sizing: border-box; }
 html { scroll-snap-type: y proximity; }
@@ -110,8 +110,17 @@ body[data-tone="light"] .dots i.on { background: var(--ink); }
 .sc-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 22px; }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 64px); }
 
+/* 회전 끄기 · 켜기 (아래 왼쪽, 「다음」 앞) */
+.motion { position: fixed; z-index: 38; left: var(--px); bottom: 20px; display: inline-flex; align-items: center; gap: 8px; width: var(--mw); min-height: 48px; padding: 0; border: 0; background: none; color: #fff; opacity: .7; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: opacity .2s; }
+.motion:hover { opacity: 1; }
+.motion::after { content: ""; width: 1px; height: 20px; margin-left: auto; background: currentColor; opacity: .5; }
+.motion svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.motion .mo-stack, html.calm .motion .mo-cube { display: none; }
+html.calm .motion .mo-stack { display: block; }
+body[data-tone="light"] .motion { color: var(--ink); }
+
 /* 다음 면 알림 (면 아래 왼쪽) */
-.sc-next { position: absolute; z-index: 2; left: var(--px); bottom: 20px; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; opacity: .7; font-size: 17px; font-weight: 700; cursor: pointer; transition: opacity .2s; }
+.sc-next { position: absolute; z-index: 2; left: calc(var(--px) + var(--mw) + 14px); bottom: 20px; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; opacity: .7; font-size: 17px; font-weight: 700; cursor: pointer; transition: opacity .2s; }
 .sc-next:hover { opacity: 1; }
 .sc-next i { font-style: normal; display: inline-block; animation: nudge-y 1.8s ease-in-out infinite; }
 .sc-next.to-cat i { animation-name: nudge-x; }
@@ -591,7 +600,7 @@ body[data-tone="light"] .dots i.on { background: var(--ink); }
 @media (min-width: 761px) and (max-height: 860px) {
   :root { --hh: 66px; --sh: 56px; --pb: 76px; }
   .sc-in { padding-top: calc(var(--hh) + var(--sh) + 14px); }
-  .sc-next { bottom: 12px; }
+  .sc-next, .motion { bottom: 12px; }
   .fab { bottom: 14px; min-height: 54px; }
   .sc-k { margin-bottom: 4px; }
   .sc-sub { margin-top: 10px; }
@@ -652,7 +661,7 @@ body[data-tone="light"] .dots i.on { background: var(--ink); }
 }
 /* ---------- 휴대폰 ---------- */
 @media (max-width: 760px) {
-  :root { --hh: 64px; --sh: 52px; --px: 20px; --pb: 80px; }
+  :root { --hh: 64px; --sh: 52px; --px: 20px; --pb: 80px; --mw: 48px; }
   .logo img { width: 112px; }
   .hd .btn { min-height: 48px; padding: 0 16px; font-size: 16px; }
   .hd .hd-tel { width: 48px; padding: 0; }
@@ -676,7 +685,9 @@ body[data-tone="light"] .dots i.on { background: var(--ink); }
   .sc-acts { margin-top: 14px; gap: 8px; }
   .sc-acts .btn { flex: 1; min-height: 52px; padding: 0 12px; font-size: 17px; }
   .sc-row { margin-bottom: 14px; }
-  .sc-next { left: 20px; bottom: 16px; font-size: 16px; }
+  .sc-next { left: calc(20px + var(--mw) + 8px); bottom: 16px; font-size: 16px; }
+  .motion { bottom: 16px; }
+  .motion span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .sc-tv { display: none; }
   .chips { margin-top: 20px; gap: 8px; }
   .chips button { min-height: 50px; padding: 0 18px; font-size: 17px; }
@@ -812,14 +823,15 @@ body[data-tone="light"] .dots i.on { background: var(--ink); }
 }
 
 /* 움직임을 줄이면: 무대 없이 면을 차례로 쌓아 보여 준다 */
+/* 움직임 줄이기 · 회전 끄기: 내릴 때 다음 면이 아래에서 올라와 앞 면 위에 한 겹씩 덮인다 */
 .still .run { height: auto; }
 .still .stage { position: static; height: auto; overflow: visible; }
-.still .scene { position: relative; min-height: 100svh; visibility: visible; transform: none !important; }
+.still .scene { position: sticky; inset: 0 auto auto; height: 100svh; visibility: visible; transform: none !important; }
+.still .scene + .scene { box-shadow: 0 -22px 36px -14px rgba(0, 0, 0, .55); }
+.still .scene:last-child { height: auto; min-height: 100svh; }
 .still .dots, .still .snap { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .drawer[open], .dr-step, .sc-next i, .viewer.opening *, .story.opening, .story.opening .st-main,
-  .h-era, .news li, .p-region, .p-list li, .test.swap b, .test.swap p { animation: none; }
-  .flyer { display: none; }
-  .map button, .logo::before, .logo img { transition: none; }
-  .stk-card, .xl-bar i, .g-bar i, .halo-card img, .ph-grid img { transition: none; }
-}
+html.calm .drawer[open], html.calm .dr-step, html.calm .sc-next i, html.calm .viewer.opening *, html.calm .story.opening, html.calm .story.opening .st-main,
+html.calm .h-era, html.calm .news li, html.calm .p-region, html.calm .p-list li, html.calm .test.swap b, html.calm .test.swap p { animation: none; }
+html.calm .flyer { display: none; }
+html.calm .map button, html.calm .logo::before, html.calm .logo img { transition: none; }
+html.calm .stk-card, html.calm .xl-bar i, html.calm .g-bar i, html.calm .halo-card img, html.calm .ph-grid img { transition: none; }

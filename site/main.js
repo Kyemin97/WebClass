@@ -226,7 +226,11 @@
     n.append(...kids.filter((x) => x !== null && x !== undefined && x !== false));
     return n;
   };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 움직임 줄이기: 「회전 끄기 · 켜기」로 고른 값이 있으면 그것을, 없으면 기기 설정을 따른다
+  const MOTION_KEY = 'pentech-motion';
+  const savedMotion = (() => { try { return localStorage.getItem(MOTION_KEY); } catch (e) { return null; } })();
+  let reduce = savedMotion ? savedMotion === 'calm' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.toggle('calm', reduce);
   const narrow = matchMedia('(max-width: 760px)');
   const ease = (x) => x * x * (3 - 2 * x);
   const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
@@ -384,7 +388,12 @@
   // 누르면 쪽을 옮기지 않고 육면체가 돌아 그 면으로 간다 (스크롤 자리는 바로 옮겨 둔다)
   function jumpTo(target, fwd) {
     if (target < 0 || target >= N) return;
-    if (reduce) { scenes[target].scrollIntoView(); return; }
+    if (reduce) {
+      scrollTo({ top: stillTop(target), behavior: 'instant' });
+      const h = scenes[target].querySelector('h1, h2');
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      return;
+    }
     const top = Math.round(target * unit());
     const from = front;
     if (from === target) { scrollTo({ top, behavior: 'smooth' }); return; }
@@ -406,29 +415,51 @@
     requestAnimationFrame(step);
   }
 
-  if (reduce) {
-    // 움직임을 줄이면 면을 차례로 쌓고, 띠는 지금 보이는 면을 따라간다
-    document.body.classList.add('still');
-    const follow = () => {
-      let f = scenes[0];
-      scenes.forEach((sc) => { if (sc.getBoundingClientRect().top <= innerHeight * 0.4) f = sc; });
-      document.body.dataset.tone = f.dataset.tone || 'dark';
-      document.body.dataset.face = f.id;
-      document.body.toggleAttribute('data-start', f === scenes[0]);
-      setStrip(catOf(f), catOf(f), 0);
-    };
-    addEventListener('scroll', follow, { passive: true });
-    addEventListener('resize', follow);
-    follow();
-  } else {
-    run.style.setProperty('--n', N + 1);
-    [...scenes, null].forEach((_, k) => { const s = el('span', { class: 'snap' }); s.style.setProperty('--k', k); run.append(s); });
-    let frame = 0;
-    addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(render); }, { passive: true });
-    addEventListener('resize', render);
-    render();
-    document.fonts.ready.then(render);
+  // 움직임을 줄이면 돌지 않고, 내릴 때 다음 면이 아래에서 올라와 앞 면 위에 한 겹씩 덮인다
+  // 쌓인 모습에서 k번째 면이 맨 위에 다 덮였을 때의 스크롤 자리
+  const stillTop = (k) => stage.getBoundingClientRect().top + scrollY + scenes.slice(0, k).reduce((s, sc) => s + sc.offsetHeight, 0);
+  // 띠는 지금 보이는 면을 따라간다
+  function follow() {
+    let f = scenes[0];
+    scenes.forEach((sc) => { if (sc.getBoundingClientRect().top <= innerHeight * 0.4) f = sc; });
+    front = scenes.indexOf(f);
+    document.body.dataset.tone = f.dataset.tone || 'dark';
+    document.body.dataset.face = f.id;
+    document.body.toggleAttribute('data-start', f === scenes[0]);
+    setStrip(catOf(f), catOf(f), 0);
   }
+  const update = () => (reduce ? follow() : render());
+
+  run.style.setProperty('--n', N + 1);
+  [...scenes, null].forEach((_, k) => { const s = el('span', { class: 'snap' }); s.style.setProperty('--k', k); run.append(s); });
+  let frame = 0;
+  addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', update);
+
+  // 「회전 끄기 · 켜기」: 보던 면에 머문 채 모습만 바꾼다
+  const motionBtn = $('#motion');
+  const motionText = $('#motion-t');
+  function setMotion(calm, first) {
+    const at = front;
+    reduce = calm;
+    document.documentElement.classList.toggle('calm', calm);
+    document.body.classList.toggle('still', calm);
+    motionText.textContent = calm ? '회전 켜기' : '회전 끄기';
+    if (calm) {
+      scenes.forEach((sc) => { sc.inert = false; sc.style.transform = ''; });
+      if (!first) scrollTo({ top: stillTop(at), behavior: 'instant' });
+      follow();
+    } else {
+      if (!first) scrollTo({ top: Math.round(at * unit()), behavior: 'instant' });
+      render();
+    }
+  }
+  motionBtn.addEventListener('click', () => {
+    setMotion(!reduce);
+    try { localStorage.setItem(MOTION_KEY, reduce ? 'calm' : 'move'); } catch (e) { /* 저장할 수 없으면 이번에만 바꾼다 */ }
+  });
+  setMotion(reduce, true);
+  document.fonts.ready.then(update);
 
   /* =========================================================
      면 안의 내용

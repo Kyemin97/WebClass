@@ -74,7 +74,7 @@ body[data-tone="light"] .strip-mark { background: var(--ink); }
 body[data-tone="light"] .dots i { background: rgba(17, 19, 24, .22); }
 body[data-tone="light"] .dots i.on { background: var(--ink); }
 
-/* ---------- 오른쪽 아래: 공법 찾기 도우미 ---------- */
+/* ---------- 오른쪽 아래: 공법 찾기 (도우미를 연다) ---------- */
 .fab { position: fixed; z-index: 38; right: clamp(16px, 2.4vw, 32px); bottom: 20px; display: inline-flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 26px 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .55); transition: transform .2s; }
 .fab:hover { transform: translateY(-2px); }
 .fab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
@@ -664,7 +664,6 @@ body[data-tone="light"] .dots i.on { background: var(--ink); }
   .strip .sh { display: inline; }
   .dots { display: none; }
   .fab { right: 12px; bottom: 14px; min-height: 52px; padding: 0 18px 0 14px; font-size: 17px; gap: 8px; }
-  .fab .fab-x { display: none; }
   .sc-in { justify-content: flex-start; padding-top: calc(var(--hh) + var(--sh) + 22px); }
   .sc-k { margin-bottom: 6px; font-size: 17px; }
   .sc-title { font-size: 46px; }

@@ -39,10 +39,12 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------- 머리글: 로고 · 전화 · 상담 신청 ---------- */
 .hd { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: var(--hh); display: flex; align-items: center; gap: 10px; padding: 0 clamp(16px, 3vw, 40px); background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); }
 body[data-tone="light"] .hd { background: linear-gradient(rgba(243, 243, 240, .96), rgba(243, 243, 240, 0)); }
-.logo { flex: none; display: flex; align-items: center; min-height: 48px; }
-.logo img { width: 146px; transition: filter .3s; }
-/* 로고: 첫 면은 원래 색. 그 뒤 어두운 면에서는 흰색, 밝은 면에서는 다시 원래 색 */
-body[data-tone="dark"]:not([data-face="s-main"]) .logo img { filter: brightness(0) invert(1); }
+.logo { position: relative; flex: none; display: flex; align-items: center; min-height: 48px; }
+.logo::before { content: ""; position: absolute; inset: -2px -12px; border-radius: 14px; background: #fff; opacity: 0; transition: opacity .35s; }
+.logo img { position: relative; width: 146px; transition: filter .3s; }
+/* 로고: 첫 면에 멈춰 있을 때는 흰 판 위에 원래 색. 돌기 시작하면 판이 사라지고, 어두운 면에서는 흰색, 밝은 면에서는 원래 색 */
+body[data-start] .logo::before { opacity: 1; }
+body[data-tone="dark"]:not([data-start]) .logo img { filter: brightness(0) invert(1); }
 .hd-acts { display: flex; gap: 8px; margin-left: auto; }
 .hd .btn { min-height: 48px; padding: 0 20px; font-size: 17px; }
 .hd-tel { color: #fff; border-color: rgba(255, 255, 255, .5); }
@@ -819,6 +821,6 @@ body[data-tone="light"] .dots i.on { background: var(--ink); }
   .drawer[open], .dr-step, .sc-next i, .viewer.opening *, .story.opening, .story.opening .st-main,
   .h-era, .news li, .p-region, .p-list li, .test.swap b, .test.swap p { animation: none; }
   .flyer { display: none; }
-  .map button { transition: none; }
+  .map button, .logo::before, .logo img { transition: none; }
   .stk-card, .xl-bar i, .g-bar i, .halo-card img, .ph-grid img { transition: none; }
 }

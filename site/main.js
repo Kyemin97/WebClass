@@ -353,6 +353,8 @@
     scenes.forEach((sc) => { sc.inert = sc !== f; });
     document.body.dataset.tone = f.dataset.tone || 'dark';
     document.body.dataset.face = f.id;
+    // 첫 면에 멈춰 있을 때만 로고 판을 둔다 (돌기 시작하면 사라진다)
+    document.body.toggleAttribute('data-start', (ai === 0 && (!showB || t < 0.04)) || (bi === 0 && t > 0.96));
     setStrip(catOf(a), b ? catOf(b) : catOf(a), b ? t : 0);
     drawDots(f);
   }
@@ -375,6 +377,8 @@
     const i = Math.min(N - 1, Math.floor(pos));
     const t = ease(Math.min(1, Math.max(0, (pos - i - 0.35) / 0.65)));
     paint(i, (i + 1) % N, t, true);
+    // 첫 면에서 조금이라도 내리면 로고 판을 걷는다
+    if (pos > 0.03 && pos < N - 0.03) document.body.removeAttribute('data-start');
   }
 
   // 누르면 쪽을 옮기지 않고 육면체가 돌아 그 면으로 간다 (스크롤 자리는 바로 옮겨 둔다)
@@ -410,6 +414,7 @@
       scenes.forEach((sc) => { if (sc.getBoundingClientRect().top <= innerHeight * 0.4) f = sc; });
       document.body.dataset.tone = f.dataset.tone || 'dark';
       document.body.dataset.face = f.id;
+      document.body.toggleAttribute('data-start', f === scenes[0]);
       setStrip(catOf(f), catOf(f), 0);
     };
     addEventListener('scroll', follow, { passive: true });

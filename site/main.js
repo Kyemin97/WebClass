@@ -338,12 +338,17 @@
     const pre = `scale(${s.toFixed(4)}) translateZ(${-d}px)`;
 
     scenes.forEach((sc) => {
+      sc.classList.toggle('over', reduce && showB && sc === b);
       if (sc === a || (showB && sc === b)) return;
       sc.classList.remove('vis');
       sc.style.transform = '';
     });
     a.classList.add('vis');
-    if (sideways) {
+    if (reduce) {
+      // 회전 끄기: 돌지 않고, 다음 면이 조금 올라오며 앞 면 위에 한 겹 덮인다 (모양은 style.css 의 .over)
+      a.style.transform = '';
+      if (showB) { b.style.transform = ''; b.style.setProperty('--t', t.toFixed(3)); }
+    } else if (sideways) {
       a.style.transform = `${pre} rotateY(${-ang}deg) translateZ(${d}px)`;
       if (showB) b.style.transform = `${pre} rotateY(${-ang}deg) rotateY(${90 * dir}deg) translateZ(${d}px)`;
     } else {
@@ -379,7 +384,8 @@
       return;
     }
     const i = Math.min(N - 1, Math.floor(pos));
-    const t = ease(Math.min(1, Math.max(0, (pos - i - 0.35) / 0.65)));
+    // 회전 끄기에서는 겹치는 구간을 짧게(40~70%) 두어 두 면의 글자가 오래 겹쳐 보이지 않게 한다
+    const t = reduce ? ease(Math.min(1, Math.max(0, (pos - i - 0.4) / 0.3))) : ease(Math.min(1, Math.max(0, (pos - i - 0.35) / 0.65)));
     paint(i, (i + 1) % N, t, true);
     // 첫 면에서 조금이라도 내리면 로고 판을 걷는다
     if (pos > 0.03 && pos < N - 0.03) document.body.removeAttribute('data-start');
@@ -389,7 +395,8 @@
   function jumpTo(target, fwd) {
     if (target < 0 || target >= N) return;
     if (reduce) {
-      scrollTo({ top: stillTop(target), behavior: 'instant' });
+      scrollTo({ top: Math.round(target * unit()), behavior: 'instant' });
+      render();
       const h = scenes[target].querySelector('h1, h2');
       if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
       return;
@@ -415,51 +422,52 @@
     requestAnimationFrame(step);
   }
 
-  // 움직임을 줄이면 돌지 않고, 내릴 때 다음 면이 아래에서 올라와 앞 면 위에 한 겹씩 덮인다
-  // 쌓인 모습에서 k번째 면이 맨 위에 다 덮였을 때의 스크롤 자리
-  const stillTop = (k) => stage.getBoundingClientRect().top + scrollY + scenes.slice(0, k).reduce((s, sc) => s + sc.offsetHeight, 0);
-  // 띠는 지금 보이는 면을 따라간다
-  function follow() {
-    let f = scenes[0];
-    scenes.forEach((sc) => { if (sc.getBoundingClientRect().top <= innerHeight * 0.4) f = sc; });
-    front = scenes.indexOf(f);
-    document.body.dataset.tone = f.dataset.tone || 'dark';
-    document.body.dataset.face = f.id;
-    document.body.toggleAttribute('data-start', f === scenes[0]);
-    setStrip(catOf(f), catOf(f), 0);
-  }
-  const update = () => (reduce ? follow() : render());
-
   run.style.setProperty('--n', N + 1);
   [...scenes, null].forEach((_, k) => { const s = el('span', { class: 'snap' }); s.style.setProperty('--k', k); run.append(s); });
   let frame = 0;
-  addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
-  addEventListener('resize', update);
+  addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(render); }, { passive: true });
+  addEventListener('resize', render);
 
-  // 「회전 끄기 · 켜기」: 보던 면에 머문 채 모습만 바꾼다
+  // 회전 끄기: 면마다 멈춰 선다. 면 길이의 30%보다 덜 움직이면 그 면으로 돌아가고, 더 가면 다음(앞) 면에 선다
+  let anchor = 0;
+  let settleWait = 0;
+  function settle() {
+    if (!reduce || jumping) return;
+    const pos = scrollY / unit();
+    if (Math.abs(pos - Math.round(pos)) < 0.003) { anchor = Math.round(pos) % N; return; }
+    const d = pos - anchor;
+    let target = anchor;
+    if (d > 0.3) target = Math.floor(pos + 0.7);
+    else if (d < -0.3) target = Math.ceil(pos - 0.7);
+    target = Math.max(0, Math.min(N, target));
+    scrollTo({ top: Math.round(target * unit()), behavior: 'smooth' });
+  }
+  if ('onscrollend' in window) addEventListener('scrollend', settle);
+  else addEventListener('scroll', () => { clearTimeout(settleWait); settleWait = setTimeout(settle, 180); }, { passive: true });
+  // 화살표 키는 한 번에 한 면씩 (조금씩 움직이면 제자리로 돌아오므로)
+  addEventListener('keydown', (e) => {
+    if (!reduce || jumping || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    if (e.target.closest('input, textarea, select, dialog, [contenteditable]') || document.querySelector('dialog[open]')) return;
+    e.preventDefault();
+    const target = Math.max(0, Math.min(N, anchor + (e.key === 'ArrowDown' ? 1 : -1)));
+    scrollTo({ top: Math.round(target * unit()), behavior: 'smooth' });
+  });
+
+  // 「회전 끄기 · 켜기」: 스크롤 자리는 그대로, 보던 면에 머문 채 넘어가는 모습만 바꾼다
   const motionBtn = $('#motion');
   const motionText = $('#motion-t');
-  function setMotion(calm, first) {
-    const at = front;
+  function setMotion(calm) {
     reduce = calm;
     document.documentElement.classList.toggle('calm', calm);
-    document.body.classList.toggle('still', calm);
     motionText.textContent = calm ? '회전 켜기' : '회전 끄기';
-    if (calm) {
-      scenes.forEach((sc) => { sc.inert = false; sc.style.transform = ''; });
-      if (!first) scrollTo({ top: stillTop(at), behavior: 'instant' });
-      follow();
-    } else {
-      if (!first) scrollTo({ top: Math.round(at * unit()), behavior: 'instant' });
-      render();
-    }
+    render();
   }
   motionBtn.addEventListener('click', () => {
     setMotion(!reduce);
     try { localStorage.setItem(MOTION_KEY, reduce ? 'calm' : 'move'); } catch (e) { /* 저장할 수 없으면 이번에만 바꾼다 */ }
   });
-  setMotion(reduce, true);
-  document.fonts.ready.then(update);
+  setMotion(reduce);
+  document.fonts.ready.then(render);
 
   /* =========================================================
      면 안의 내용

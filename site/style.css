@@ -827,7 +827,12 @@ body[data-tone="light"] .motion { color: var(--ink); }
    면마다 멈춰 서는 것은 main.js 의 settle() 이 맡는다 */
 html.calm { scroll-snap-type: none; }
 html.calm .stage { perspective: none; }
-html.calm .scene.over { z-index: 1; opacity: var(--t, 1); transform: translateY(calc((1 - var(--t, 1)) * 28px)); }
+html.calm .scene.over { z-index: 1; opacity: min(1, calc(var(--t, 1) * 2)); transform: translateY(calc((1 - var(--t, 1)) * 28px)); }
+/* 두 면의 글자가 한꺼번에 보이지 않게: 앞 면 글자는 앞 절반에 사라지고, 다음 면 글자는 뒤 절반에 나타난다 */
+html.calm .scene.under > * { opacity: max(0, calc(1 - var(--t) * 2)); }
+html.calm .scene.over > * { opacity: max(0, calc(var(--t) * 2 - 1)); }
+html.calm .scene.under > .sc-next { opacity: max(0, calc(.7 - var(--t) * 1.4)); transition: none; }
+html.calm .scene.over > .sc-next { opacity: max(0, calc(var(--t) * 1.4 - .7)); transition: none; }
 html.calm .drawer[open], html.calm .dr-step, html.calm .sc-next i, html.calm .viewer.opening *, html.calm .story.opening, html.calm .story.opening .st-main,
 html.calm .h-era, html.calm .news li, html.calm .p-region, html.calm .p-list li, html.calm .test.swap b, html.calm .test.swap p { animation: none; }
 html.calm .flyer { display: none; }

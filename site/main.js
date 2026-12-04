@@ -339,6 +339,7 @@
 
     scenes.forEach((sc) => {
       sc.classList.toggle('over', reduce && showB && sc === b);
+      sc.classList.toggle('under', reduce && showB && sc === a);
       if (sc === a || (showB && sc === b)) return;
       sc.classList.remove('vis');
       sc.style.transform = '';
@@ -347,7 +348,7 @@
     if (reduce) {
       // 회전 끄기: 돌지 않고, 다음 면이 조금 올라오며 앞 면 위에 한 겹 덮인다 (모양은 style.css 의 .over)
       a.style.transform = '';
-      if (showB) { b.style.transform = ''; b.style.setProperty('--t', t.toFixed(3)); }
+      if (showB) { b.style.transform = ''; b.style.setProperty('--t', t.toFixed(3)); a.style.setProperty('--t', t.toFixed(3)); }
     } else if (sideways) {
       a.style.transform = `${pre} rotateY(${-ang}deg) translateZ(${d}px)`;
       if (showB) b.style.transform = `${pre} rotateY(${-ang}deg) rotateY(${90 * dir}deg) translateZ(${d}px)`;

@@ -13,6 +13,13 @@
     ['partner', '협약사', '협약사', '협약사 모집'],
     ['ask', '상담', '상담', '1599-7041']
   ];
+  // 면마다 주소 (…/site/#aireka). 첫 면은 주소 끝이 없다. 페이지 안의 다른 id 와 겹치지 않는 이름만 쓴다
+  const FACE_ADDR = {
+    's-roof': 'roof', 's-wall': 'wall', 's-floor': 'floor', 's-diag': 'diagnosis',
+    'm-roofguard': 'roofguard', 'm-wallguard': 'wallguard', 'm-penterguard': 'penterguard', 'm-roadguard': 'roadguard', 'm-polyurea': 'polyurea', 'm-aireka': 'aireka',
+    'c-photos': 'photos', 't-part': 'tv-parts', 't-groups': 'tv-groups', 'co-about': 'company', 'co-history': 'history',
+    'p-map': 'partners', 'a-ask': 'consult', 'a-faq': 'questions'
+  };
   // 상담 항목: [키, 이름, 작은 설명]
   const TOPICS = [
     ['roof', '지붕·옥상 방수', '루프가드'],
@@ -226,11 +233,16 @@
     n.append(...kids.filter((x) => x !== null && x !== undefined && x !== false));
     return n;
   };
-  // 움직임 줄이기: 「회전 끄기 · 켜기」로 고른 값이 있으면 그것을, 없으면 기기 설정을 따른다
+  // 회전: 처음에는 꺼 둔다(어지럽지 않게). 「회전 켜기 · 끄기」로 고른 값이 있으면 그것을 따른다
   const MOTION_KEY = 'pentech-motion';
   const savedMotion = (() => { try { return localStorage.getItem(MOTION_KEY); } catch (e) { return null; } })();
-  let reduce = savedMotion ? savedMotion === 'calm' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let reduce = savedMotion ? savedMotion === 'calm' : true;
   document.documentElement.classList.toggle('calm', reduce);
+  // 기기의 움직임 줄이기 설정: 회전과 따로, 창이 열리는 효과 · 사진이 날아가는 효과 같은 다른 움직임을 모두 끈다
+  const stillMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  let still = stillMQ.matches;
+  document.documentElement.classList.toggle('still', still);
+  stillMQ.addEventListener('change', (e) => { still = e.matches; document.documentElement.classList.toggle('still', still); });
   const narrow = matchMedia('(max-width: 760px)');
   const ease = (x) => x * x * (3 - 2 * x);
   const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
@@ -260,10 +272,54 @@
       if (cur && cur.querySelector('[aria-current="page"]')) cur.querySelector('[aria-current="page"]').focus();
     };
     const btn = (label, k, props) => el('button', { type: 'button', text: label, onclick: () => go(k), ...props });
+    // 쪽이 많으면 지금 쪽 둘레의 번호만 보이고(휴대폰 3개 · 컴퓨터 5개) 뒤에 전체 쪽 수를 적는다
+    const span = narrow.matches ? 3 : 5;
+    const from = pages <= span ? 0 : Math.max(0, Math.min(pages - span, at - Math.floor(span / 2)));
+    const count = Math.min(pages, span);
     nav.replaceChildren(
       btn('이전', at - 1, { 'aria-disabled': String(at === 0) }),
-      ...Array.from({ length: pages }, (_, k) => btn(String(k + 1), k, k === at ? { 'aria-current': 'page', 'aria-label': `${k + 1}쪽, 지금 쪽` } : { 'aria-label': `${k + 1}쪽` })),
+      ...Array.from({ length: count }, (_, n) => from + n).map((k) => btn(String(k + 1), k, k === at ? { 'aria-current': 'page', 'aria-label': `${k + 1}쪽, 지금 쪽` } : { 'aria-label': `${k + 1}쪽` })),
+      ...(pages > span ? [el('span', { text: `/ ${pages}`, 'aria-label': `모두 ${pages}쪽` })] : []),
       btn('다음', at + 1, { 'aria-disabled': String(at === pages - 1) }));
+  }
+
+  // 칸에 들어가는 만큼씩 쪽을 나눈다. 화면이 낮거나 글자를 키워도 길게 스크롤하지 않고 「이전 · 1 2 3 · 다음」으로 넘긴다
+  // room: 줄이 놓이는 칸 · items: 줄(또는 묶음) · nav: 쪽 단추 자리 · onShow(첫 줄 번호) · startAt: 처음 보일 줄 · outer: 크기를 지켜볼 상자
+  let lastFit = null;
+  function fitPages(room, items, nav, onShow, startAt, outer) {
+    let starts = [0];
+    let want = startAt || 0;
+    const show = (p) => {
+      const from = starts[p];
+      const to = p + 1 < starts.length ? starts[p + 1] : items.length;
+      items.forEach((x, k) => { x.hidden = k < from || k >= to; });
+      room.scrollTop = 0;
+      want = from;
+      pager(nav, starts.length, 1, p, show);
+      if (onShow) onShow(from);
+    };
+    const measure = () => {
+      if (!room.isConnected || !outer.clientHeight) return;
+      // 쪽 단추 자리를 먼저 둔 채로 칸 높이를 잰다
+      nav.hidden = false;
+      if (!nav.firstChild) pager(nav, 2, 1, 0, () => {});
+      items.forEach((x) => { x.hidden = false; });
+      const roomH = room.clientHeight;
+      starts = [0];
+      let top = items.length ? items[0].offsetTop : 0;
+      items.forEach((x, k) => {
+        if (k > 0 && x.offsetTop + x.offsetHeight - top > roomH) { starts.push(k); top = x.offsetTop; }
+      });
+      let p = 0;
+      starts.forEach((st, i) => { if (st <= want) p = i; });
+      show(p);
+    };
+    const ro = new ResizeObserver(() => {
+      if (!room.isConnected) { ro.disconnect(); return; }
+      measure();
+    });
+    ro.observe(outer);
+    lastFit = measure;
   }
 
   /* =========================================================
@@ -306,8 +362,8 @@
   scenes.forEach((sc, k) => {
     const next = scenes[(k + 1) % N];
     const side = next.dataset.cat !== sc.dataset.cat;
-    const label = side ? `다음 · ${CATS[catOf(next)][1]}` : `다음 · ${next.dataset.name}`;
-    const b = el('button', { type: 'button', class: side ? 'sc-next to-cat' : 'sc-next' }, label, el('i', { 'aria-hidden': 'true', text: side ? '→' : '↓' }));
+    const label = side ? CATS[catOf(next)][1] : next.dataset.name;
+    const b = el('button', { type: 'button', class: side ? 'sc-next to-cat' : 'sc-next' }, el('span', { class: 'nx-pre', text: '다음 · ' }), label, el('i', { 'aria-hidden': 'true', text: side ? '→' : '↓' }));
     b.addEventListener('click', () => jumpTo((k + 1) % N, true));
     sc.append(b);
   });
@@ -320,9 +376,17 @@
     const list = scenes.filter((s) => s.dataset.cat === cat);
     if (cat !== dotsCat) {
       dotsCat = cat;
-      dotsBox.replaceChildren(...(list.length > 1 ? list.map(() => el('i')) : []));
+      // 점을 가리키거나 포커스하면 옆에 면 이름이 나오고, 누르면 그 면으로 간다
+      dotsBox.replaceChildren(...(list.length > 1 ? list.map((s) => {
+        const k = scenes.indexOf(s);
+        return el('button', { type: 'button', class: 'dot', onclick: () => jumpTo(k, k > front) }, el('i', { 'aria-hidden': 'true' }), el('span', { text: s.dataset.name }));
+      }) : []));
     }
-    [...dotsBox.children].forEach((d, k) => d.classList.toggle('on', list[k] === sc));
+    [...dotsBox.children].forEach((d, k) => {
+      const on = list[k] === sc;
+      d.classList.toggle('on', on);
+      if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
   }
 
   // 두 면(a → b)을 t(0~1)만큼 돌린 모습. 같은 카테고리면 위아래로, 다르면 옆으로.
@@ -388,13 +452,27 @@
     // 회전 끄기에서는 겹치는 구간을 짧게(40~70%) 두어 두 면의 글자가 오래 겹쳐 보이지 않게 한다
     const t = reduce ? ease(Math.min(1, Math.max(0, (pos - i - 0.4) / 0.3))) : ease(Math.min(1, Math.max(0, (pos - i - 0.35) / 0.65)));
     paint(i, (i + 1) % N, t, true);
+    syncAddr();
     // 첫 면에서 조금이라도 내리면 로고 판을 걷는다
     if (pos > 0.03 && pos < N - 0.03) document.body.removeAttribute('data-start');
   }
 
+  // 면마다 주소: 보이는 면이 바뀌면 주소 끝을 바꿔 둔다 (「뒤로」 기록은 쌓지 않는다)
+  const addrOf = (k) => (FACE_ADDR[scenes[k].id] ? `#${FACE_ADDR[scenes[k].id]}` : '');
+  const faceOfAddr = (hash) => { const id = Object.keys(FACE_ADDR).find((key) => `#${FACE_ADDR[key]}` === hash); return id ? indexOf(id) : (hash ? -1 : 0); };
+  const urlOf = (k) => location.pathname + location.search + addrOf(k);
+  // 처음 주소에서 시작 면을 읽기 전까지는 주소를 건드리지 않는다
+  let booting = true;
+  function syncAddr() {
+    if (booting || jumping || location.hash === addrOf(front)) return;
+    history.replaceState(null, '', urlOf(front));
+  }
+
   // 누르면 쪽을 옮기지 않고 육면체가 돌아 그 면으로 간다 (스크롤 자리는 바로 옮겨 둔다)
-  function jumpTo(target, fwd) {
+  // 누른 이동은 「뒤로」 기록에 남긴다. fromHistory: 「뒤로 · 앞으로」로 온 이동이라 기록을 더 남기지 않는다
+  function jumpTo(target, fwd, fromHistory) {
     if (target < 0 || target >= N) return;
+    if (!fromHistory && target !== front) history.pushState(null, '', urlOf(target));
     if (reduce) {
       scrollTo({ top: Math.round(target * unit()), behavior: 'instant' });
       render();
@@ -469,6 +547,60 @@
   });
   setMotion(reduce);
   document.fonts.ready.then(render);
+
+  // 주소로 열기: 즐겨찾기나 링크의 주소 끝(#aireka)이 가리키는 면에서 시작한다
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const startFace = faceOfAddr(location.hash);
+  booting = false;
+  if (startFace > 0) {
+    anchor = startFace;
+    scrollTo({ top: Math.round(startFace * unit()), behavior: 'instant' });
+    render();
+  } else if (startFace < 0) {
+    history.replaceState(null, '', urlOf(0));
+  }
+  // 「뒤로 · 앞으로」나 주소창에서 주소 끝을 바꾸면 그 면으로 간다
+  addEventListener('popstate', () => {
+    const k = Math.max(0, faceOfAddr(location.hash));
+    if (k !== front) jumpTo(k, k > front, true);
+  });
+
+  // 면 내용이 화면보다 길면(창이 낮거나 글자를 크게 키웠을 때) 내용을 그만큼만 줄여 머리글 · 띠 · 아래 버튼과 겹치지 않게 한다
+  function fitFaces() {
+    scenes.forEach((sc) => {
+      const box = sc.querySelector('.sc-in');
+      if (!box) return;
+      box.style.setProperty('--fit', '1');
+      const kids = [...box.children].filter((k) => k.offsetHeight > 0);
+      if (!kids.length) return;
+      const cs = getComputedStyle(box);
+      const room = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const first = kids[0];
+      const last = kids[kids.length - 1];
+      const need = last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(last).marginBottom) - first.offsetTop + parseFloat(getComputedStyle(first).marginTop);
+      if (need <= room + 1) return;
+      const f = Math.max(0.7, room / need);
+      box.style.setProperty('--fit', f.toFixed(3));
+      // 줄이면 줄바꿈도 줄어 자리가 남는다. 돌고 있지 않은 면은 넘치지 않는 데까지 다시 키운다 (반씩 좁혀 찾기)
+      if (sc.style.transform) return;
+      const fits = (x) => {
+        box.style.setProperty('--fit', x.toFixed(3));
+        return kids[kids.length - 1].getBoundingClientRect().bottom - kids[0].getBoundingClientRect().top <= room;
+      };
+      let lo = f;
+      let hi = 1;
+      for (let n = 0; n < 6; n += 1) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+      box.style.setProperty('--fit', lo.toFixed(3));
+    });
+  }
+  let fitWait = 0;
+  const refit = () => { clearTimeout(fitWait); fitWait = setTimeout(fitFaces, 60); };
+  addEventListener('resize', refit);
+  document.fonts.ready.then(refit);
+  // 면 안의 거르기 · 지역 목록 · 사진이 바뀌면 다시 잰다
+  stage.addEventListener('click', refit);
+  stage.addEventListener('load', refit, true);
+  refit();
 
   /* =========================================================
      면 안의 내용
@@ -592,7 +724,7 @@
     pRegion.hidden = !name;
     Object.entries(mapBtns).forEach(([k, b]) => b.setAttribute('aria-pressed', String(k === name)));
     const dy = from - pActs.getBoundingClientRect().top;
-    if (!reduce && Math.abs(dy) > 1) pActs.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+    if (!still && Math.abs(dy) > 1) pActs.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2, .7, .2, 1)' });
   }
 
   // 상담 면의 항목 단추
@@ -615,7 +747,7 @@
     opener = from || document.activeElement;
     if (!dlg.open) dlg.showModal();
     dlg.focus();
-    if (!reduce) {
+    if (!still) {
       dlg.classList.remove('opening');
       void dlg.offsetWidth;
       dlg.classList.add('opening');
@@ -668,7 +800,7 @@
     lbShow(k);
     lbClose.focus();
     // 누른 사진 자리에서 커지며 열린다
-    if (!reduce && fromImg) {
+    if (!still && fromImg) {
       const a = fromImg.getBoundingClientRect();
       const b = lbImg.getBoundingClientRect();
       if (a.width && b.width) {
@@ -710,10 +842,12 @@
       : null;
     drawViewer();
     openWin(viewer, from);
+    if (lastFit) lastFit();
     if (halo && halo.intro) halo.intro(fly);
   }
   function drawViewer() {
     stopHalo();
+    lastFit = null;
     if (vs.kind === 'photos') {
       vwTitle.textContent = '현장 사진';
       const list = PHOTOS.filter((p) => (vs.part === 'all' || p[0] === vs.part) && (!vs.method || p[1] === vs.method));
@@ -735,6 +869,7 @@
       });
       if (!list.length) { vwBody.replaceChildren(el('p', { class: 'vids', text: '이 부위에는 이 공법 사진이 없습니다.' })); return; }
       vwBody.replaceChildren(vs.mode === 'halo' ? makeHalo(list) : makeStack(list));
+      if (lastFit) lastFit();
       if (viewer.open && halo && halo.intro) halo.intro(null);
     } else {
       vwTitle.textContent = '옥상남TV 영상';
@@ -748,15 +883,20 @@
         vs.group = -1;
         drawViewer();
       });
-      const box = el('div', { class: 'vids' }, ...groups.map(([[part, name, method, vids], gi]) =>
+      const sections = groups.map(([[part, name, method, vids], gi]) =>
         el('section', { class: gi === vs.group ? 'v-group flash' : 'v-group', id: `vg-${gi}`, 'aria-label': `${PART_NAMES[part]} ${name}` },
           el('div', { class: 'v-head' }, el('b', { text: PART_NAMES[part] }), el('h3', { text: name }), el('span', { text: `${method} · 영상 ${vids.length}개` })),
           el('ul', { class: 'v-list' }, ...vids.map(([id, title]) => el('li', {}, el('a', { href: yt(id), target: '_blank', rel: 'noopener' },
             el('span', { class: 'v-thumb' }, el('img', { src: thumb(id), alt: '', width: 320, height: 180, loading: 'lazy' })),
-            el('span', { class: 'v-t', text: title }), newWin())))))));
+            el('span', { class: 'v-t', text: title }), newWin()))))));
+      // 묶음은 화면에 들어가는 만큼씩 쪽을 나눈다. 묶음을 눌러 열면 그 묶음이 있는 쪽부터
+      const pagesBox = el('div', { class: 'v-pages' }, ...sections);
+      const nav = el('nav', { class: 'pager', 'aria-label': '영상 묶음 쪽' });
+      const box = el('div', { class: 'vids' }, pagesBox, nav);
       vwBody.replaceChildren(box);
       vwBody.scrollTop = 0;
-      if (vs.group >= 0) requestAnimationFrame(() => { const g = $(`#vg-${vs.group}`); if (g) vwBody.scrollTop = g.offsetTop - 8; });
+      fitPages(pagesBox, sections, nav, null, Math.max(0, groups.findIndex(([, gi]) => gi === vs.group)), box);
+      lastFit();
     }
   }
 
@@ -808,9 +948,9 @@
       st.last = now;
       if (st.target !== null) {
         const diff = ((st.target - st.angle) % 360 + 540) % 360 - 180;
-        st.angle += reduce ? diff : diff * 0.14;
+        st.angle += still ? diff : diff * 0.14;
         if (Math.abs(diff) < 0.05) st.target = null;
-      } else if (!st.paused && !st.drag && !st.hold && !reduce) {
+      } else if (!st.paused && !st.drag && !st.hold && !still) {
         st.angle -= dt * 0.0075;
       }
       // 처음 열릴 때: 작은 고리가 돌면서 넓어진다
@@ -842,7 +982,7 @@
     };
     // 고리가 처음 나타나는 모습. fly: 면에서 날아올 사진들의 자리 [{src, r}]
     const intro = (fly) => {
-      if (reduce) return;
+      if (still) return;
       const flyers = (fly || []).slice(0, n);
       st.angle = flyers.length ? -((flyers.length - 1) / 2) * stepA : st.angle;
       st.target = null;
@@ -887,6 +1027,8 @@
   function makeStack(list) {
     const items = photoItems(list);
     const rows = el('ul', { class: 'stk-rows' });
+    const nav = el('nav', { class: 'pager', 'aria-label': '사진 목록 쪽' });
+    const col = el('div', { class: 'stk-list' }, rows, nav);
     const stg = el('div', { class: 'stk-stage', 'aria-hidden': 'true' });
     const cards = list.map(([, , , path], i) => {
       const c = el('div', { class: 'stk-card' }, el('img', { src: PHOTO_ROOT + path, alt: '', width: 378, height: 272, loading: i < 8 ? 'eager' : 'lazy' }));
@@ -915,7 +1057,8 @@
       rows.append(el('li', {}, b));
     });
     set(0);
-    return el('div', { class: 'stk' }, rows, stg);
+    fitPages(rows, [...rows.children], nav, set, 0, col);
+    return el('div', { class: 'stk' }, col, stg);
   }
 
   $('#vw-close').addEventListener('click', () => viewer.close());
@@ -999,7 +1142,7 @@
     $('#test-n').textContent = n;
     $('#test-t').textContent = text;
     $('#test-s').textContent = small;
-    if (!reduce) { test.classList.remove('swap'); void test.offsetWidth; test.classList.add('swap'); }
+    if (!still) { test.classList.remove('swap'); void test.offsetWidth; test.classList.add('swap'); }
   }
   specBtns.forEach((b) => {
     b.addEventListener('pointerenter', () => setSpec(b.dataset.spec));
@@ -1038,7 +1181,7 @@
   chapters.forEach((c) => { chObs.observe(c); seenObs.observe(c); });
   indexLinks.forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
-    $(a.getAttribute('href')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    $(a.getAttribute('href')).scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
   }));
   function openStory(at, from) {
     openWin(story, from);
@@ -1185,12 +1328,18 @@
   function stepFaq() {
     const segBox = el('div', { class: 'seg dr-seg', role: 'group', 'aria-label': '질문 분류' });
     const list = el('div', { class: 'faq dr-faq' });
+    const nav = el('nav', { class: 'pager', 'aria-label': '질문 쪽' });
     oneOpen(list);
-    show('자주 묻는 질문', segBox, list, telBox('찾는 답이 없으면 전화로 물어보세요'));
+    show('자주 묻는 질문', segBox, list, nav, telBox('찾는 답이 없으면 전화로 물어보세요'));
     seg(segBox, Object.keys(FAQ_CATS).map((k) => [k, FAQ_CATS[k]]), 'all', (cat) => {
       const order = ['roof', 'wall', 'floor', 'term'];
       const shown = order.filter((c) => cat === 'all' || c === cat).flatMap((c) => FAQS.filter((f) => f[0] === c));
-      list.replaceChildren(...shown.map((f) => faqItem(f, true)));
+      // 다섯 개씩 쪽을 나눈다
+      const draw = (p) => {
+        list.replaceChildren(...shown.slice(p * 5, p * 5 + 5).map((f) => faqItem(f, true)));
+        pager(nav, shown.length, 5, p, draw);
+      };
+      draw(0);
     });
   }
 

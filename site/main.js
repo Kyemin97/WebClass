@@ -198,7 +198,7 @@
     ['floor', '폴리우레아는 우레탄·에폭시와 무엇이 다른가요?', '에폭시의 단단함과 우레탄의 늘어나는 성질을 함께 갖춘 소재입니다. 20~30초면 표면이 굳어 공사 기간을 크게 줄일 수 있습니다.'],
     ['term', '함침이 무엇인가요?', '방수재가 시트 안쪽까지 충분히 스며들도록 적시는 공정입니다. 겉만 바르는 것보다 훨씬 오래갑니다.']
   ];
-  // 도우미: 부위 → 증상 → 추천 공법
+  // 공법 찾기: 부위 → 증상 → 추천 공법
   const PARTS = [['roof', '지붕·옥상'], ['wall', '외벽'], ['parking', '주차장·실내 바닥'], ['road', '도로·보행로']];
   const SYMPTOMS = {
     roof: ['지붕·옥상에 어떤 문제가 있나요?', [['비가 샙니다', '천장에 물자국이 생기거나 물이 떨어져요', 'roofguard'], ['방수층이 들뜨거나 갈라졌어요', '옥상 바닥이 부풀거나 금이 가 있어요', 'roofguard'], ['여름에 꼭대기 층이 너무 덥습니다', '햇빛을 받아 지붕이 뜨거워요', 'roofguardHeat'], ['급하게 보수하고 빨리 써야 해요', '공사 기간을 줄여야 해요', 'polyureaRoof']]],
@@ -1283,9 +1283,9 @@
         el('button', { type: 'button', class: 'btn btn-ask f-send', text: '닫기', onclick: () => drawer.close() })));
   }
 
-  // 도우미: 부위 → 증상 → 추천 공법
+  // 공법 찾기: 부위 → 증상 → 추천 공법
   function stepParts() {
-    show('공법 찾기 도우미',
+    show('공법 찾기',
       el('p', { class: 'dr-q', text: '어디가 문제인가요?' }),
       el('ul', { class: 'dr-list' }, ...PARTS.map(([key, name]) => pick(name, '', () => stepSymptoms(key)))),
       el('button', { type: 'button', class: 'dr-link', text: '잘 모르겠어요 → 바로 상담', onclick: () => stepForm('unknown') }),
@@ -1293,7 +1293,7 @@
   }
   function stepSymptoms(key) {
     const [q, items] = SYMPTOMS[key];
-    show('공법 찾기 도우미',
+    show('공법 찾기',
       el('p', { class: 'dr-q', text: q }),
       el('ul', { class: 'dr-list' }, ...items.map(([name, note, res]) => pick(name, note, () => stepResult(res)))),
       el('button', { type: 'button', class: 'dr-link', text: '← 처음부터', onclick: stepParts }));
@@ -1313,7 +1313,7 @@
   }
   function stepResult(key) {
     const [name, cat, face, why, facts] = RESULTS[key];
-    show('공법 찾기 도우미',
+    show('공법 찾기',
       el('div', { class: 'dr-res' },
         el('small', { text: '추천 공법' }), el('h3', { text: name }), el('p', { text: why }),
         el('ul', { class: 'dr-facts' }, ...facts.map((x) => el('li', { text: x }))),
